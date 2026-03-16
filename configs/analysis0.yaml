@@ -1,0 +1,19 @@
+
+input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_0_WW/reco_output_0.edm4hep.root
+output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
+
+plots:
+# - name: track_multiplicity
+#   filename: track_multiplicity_0
+
+# - name: cluster_multiplicity
+#   filename: cluster_multiplicity_0
+
+# - name: pfo_multiplicity
+#   filename: pfo_multiplicity_0
+
+  - name: track_theta
+    filename: track_theta_0
+
+  - name: track_phi
+    filename: track_phi_0
