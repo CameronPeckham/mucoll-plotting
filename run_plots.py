@@ -7,6 +7,7 @@ from plotting.plot_cluster_multiplicity import plot_cluster_multiplicity
 from plotting.plot_pfo_multiplicity import plot_pfo_multiplicity
 from plotting.plot_track_theta import plot_track_theta
 from plotting.plot_track_phi import plot_track_phi
+from plotting.plot_track_theta_fastjet import plot_track_theta_fastjet
 
 def main():
 
@@ -36,6 +37,9 @@ def main():
 
         if plot["name"] == "track_phi":
             plot_track_phi(root_file, output_dir, plot["filename"])
+
+        if plot["name"] == "track_theta_fastjet":
+            plot_track_theta_fastjet(root_file, output_dir, plot["filename"])
 
 if __name__ == "__main__":
     main()

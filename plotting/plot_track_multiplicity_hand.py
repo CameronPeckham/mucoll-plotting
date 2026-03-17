@@ -13,6 +13,7 @@ def load_track_multiplicity(root_file, tree="events", tracks_collection="AllTrac
         collection = tree[tracks_collection]
         field = collection["AllTracks.type"]
         arr = field.array(library="ak")
+        
     print(arr)
 
 load_track_multiplicity(root_file)
