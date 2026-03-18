@@ -6,16 +6,21 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def load_track_multiplicity(root_file, tree_name="events", track_collection="AllTracks"):
+def load_track_multiplicity(root_file):
     """
     Return a 1D NumPy array where each entry is the number of reconstructed
-    tracks in one event.
+    tracks per one event.
+
+    Notes:
+    - The object returned by uproot.open is a nested python mapping (same
+      structure as a python dictionary).
+    - Each entry of the awkward array tracks_type is a jagged array of ints
+      (length number of tracks) that corresponds to an event.
     """
     with uproot.open(root_file) as f:
-        tree = f[tree_name]
-        tracks = tree[track_collection].array(library="ak")
-        counts = ak.num(tracks[f"{track_collection}.type"], axis=1)
-    return ak.to_numpy(counts)
+        tracks_type = f["events"]["AllTracks"]["AllTracks.type"].array(library="ak")
+    
+    return ak.to_numpy(ak.num(tracks_type))
 
 
 def plot_track_multiplicity(root_file, output_dir, filename):
@@ -30,29 +35,23 @@ def plot_track_multiplicity(root_file, output_dir, filename):
 
     track_counts = load_track_multiplicity(root_file)
 
-    if len(track_counts) == 0:
-        raise ValueError("No events were found in the input file.")
-
-    # Integer-centered bins
     max_count = int(np.max(track_counts))
-    bins = np.arange(-0.5, max_count + 1.5, 1)
+    bins = np.arange(0, max_count + 2, 1)
 
-    plt.figure()
-    plt.hist(track_counts, bins=bins)
-    plt.xlabel("Reconstructed tracks per event")
-    plt.ylabel("Events")
-    plt.title("Track Multiplicity")
-    plt.tight_layout()
+    fig, ax = plt.subplots()
+    ax.hist(track_counts, bins=bins)
+    ax.set_xlabel("Tracks per event")
+    ax.set_ylabel("Events")
+    ax.set_title("Track Multiplicity")
+    fig.tight_layout()
 
     pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
     png_path = os.path.join(png_dir, f"{filename}.png")
 
-    plt.savefig(pdf_path)
-    plt.savefig(png_path)
-    plt.close()
+    fig.savefig(pdf_path)
+    fig.savefig(png_path)
+    plt.close(fig)
 
     print(f"Read {len(track_counts)} events from {root_file}")
-    print(f"Track counts: {track_counts.tolist()}")
-    print(f"Mean multiplicity: {np.mean(track_counts):.2f}")
     print(f"Saved: {pdf_path}")
     print(f"Saved: {png_path}")

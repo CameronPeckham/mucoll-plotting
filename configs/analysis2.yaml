@@ -1,7 +1,0 @@
-
-input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_2_WW/reco_output_2.edm4hep.root
-output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
-
-plots:
-  - name: track_multiplicity
-    filename: track_multiplicity_2

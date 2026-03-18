@@ -20,26 +20,30 @@ def main():
 
     root_file = config["input_file"]
     output_dir = config["output_dir"]
+    job_id = config["job_id"]
 
     for plot in config["plots"]:
 
         if plot["name"] == "track_multiplicity":
-            plot_track_multiplicity(root_file, output_dir, plot["filename"])
+            filename = f"{plot["name"]}_{job_id}"
+            plot_track_multiplicity(root_file, output_dir, filename)
 
         if plot["name"] == "cluster_multiplicity":
-            plot_cluster_multiplicity(root_file, output_dir, plot["filename"])
+            filename = f"{plot["name"]}_{job_id}"
+            plot_cluster_multiplicity(root_file, output_dir, filename)
 
         if plot["name"] == "pfo_multiplicity":
-            plot_pfo_multiplicity(root_file, output_dir, plot["filename"])
+            filename = f"{plot["name"]}_{job_id}"
+            plot_pfo_multiplicity(root_file, output_dir, filename)
 
         if plot["name"] == "track_theta":
-            plot_track_theta(root_file, output_dir, plot["filename"])
+            filename = f"{plot["name"]}_{job_id}"
+            plot_track_theta(root_file, output_dir, filename)
 
         if plot["name"] == "track_phi":
-            plot_track_phi(root_file, output_dir, plot["filename"])
+            filename = f"{plot["name"]}_{job_id}"
+            plot_track_phi(root_file, output_dir, filename)
 
-        if plot["name"] == "track_theta_fastjet":
-            plot_track_theta_fastjet(root_file, output_dir, plot["filename"])
 
 if __name__ == "__main__":
     main()

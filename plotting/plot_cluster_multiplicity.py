@@ -6,16 +6,15 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def load_cluster_multiplicity(root_file, tree_name="events", cluster_collection="PandoraClusters"):
+def load_cluster_multiplicity(root_file):
     """
     Return a 1D NumPy array where each entry is the number of reconstructed
     clusters in one event.
     """
     with uproot.open(root_file) as f:
-        tree = f[tree_name]
-        clusters = tree[cluster_collection].array(library="ak")
-        counts = ak.num(clusters[f"{cluster_collection}.type"], axis=1)
-    return ak.to_numpy(counts)
+        clusters_type = f["events"]["PandoraClusters"]["PandoraClusters.type"].array(library="ak")
+        
+    return ak.to_numpy(ak.num(clusters_type))
 
 
 def plot_cluster_multiplicity(root_file, output_dir, filename):
@@ -30,29 +29,23 @@ def plot_cluster_multiplicity(root_file, output_dir, filename):
 
     cluster_counts = load_cluster_multiplicity(root_file)
 
-    if len(cluster_counts) == 0:
-        raise ValueError("No events were found in the input file.")
-
-    # Integer-centered bins
     max_count = int(np.max(cluster_counts))
-    bins = np.arange(-0.5, max_count + 1.5, 1)
+    bins = np.arange(0, max_count + 2, 1)
 
-    plt.figure()
-    plt.hist(cluster_counts, bins=bins)
-    plt.xlabel("Reconstructed clusters per event")
-    plt.ylabel("Events")
-    plt.title("Cluster Multiplicity")
-    plt.tight_layout()
+    fig, ax = plt.subplots()
+    ax.hist(cluster_counts, bins=bins)
+    ax.set_xlabel("Clusters per event")
+    ax.set_ylabel("Events")
+    ax.set_title("Cluster Multiplicity")
+    fig.tight_layout()
 
     pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
     png_path = os.path.join(png_dir, f"{filename}.png")
 
-    plt.savefig(pdf_path)
-    plt.savefig(png_path)
+    fig.savefig(pdf_path)
+    fig.savefig(png_path)
     plt.close()
 
     print(f"Read {len(cluster_counts)} events from {root_file}")
-    print(f"Cluster counts: {cluster_counts.tolist()}")
-    print(f"Mean multiplicity: {np.mean(cluster_counts):.2f}")
     print(f"Saved: {pdf_path}")
     print(f"Saved: {png_path}")
