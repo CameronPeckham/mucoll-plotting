@@ -7,13 +7,7 @@ import matplotlib.pyplot as plt
 import fastjet as fj
 
 
-def load_track_theta_fastjet(
-    root_file,
-    tree_name="events",
-    begin_branch="AllTracks.trackStates_begin",
-    phi_branch="_AllTracks_trackStates.phi",
-    tanlambda_branch="_AllTracks_trackStates.tanLambda",
-):
+def load_track_theta_fastjet(root_file):
     """
     Return a 1D NumPy array of reconstructed track polar angles theta
     (in radians), using the first track state for each track selected by
@@ -30,11 +24,11 @@ def load_track_theta_fastjet(
         3. Build a massless FastJet PseudoJet and extract theta directly.
     """
     with uproot.open(root_file) as f:
-        tree = f[tree_name]
+        tree = f["events"]
 
-        trackstate_begin = tree[begin_branch].array(library="ak")
-        phi_all = tree[phi_branch].array(library="ak")
-        tanlambda_all = tree[tanlambda_branch].array(library="ak")
+        trackstate_begin = tree["AllTracks.trackStates_begin"].array(library="ak")
+        phi_all = tree["_AllTracks_trackStates.phi"].array(library="ak")
+        tanlambda_all = tree["_AllTracks_trackStates.tanLambda"].array(library="ak")
 
         # Select first track state for each track
         phi = phi_all[trackstate_begin]
