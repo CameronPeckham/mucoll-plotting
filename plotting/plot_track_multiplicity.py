@@ -20,7 +20,6 @@ def load_track_multiplicity(root_file):
     """
     with uproot.open(root_file) as f:
         tracks_type = f["events"]["AllTracks"]["AllTracks.type"].array(library="ak")
-        print(f["event"].num_entries)
     
     return ak.to_numpy(ak.num(tracks_type))
 

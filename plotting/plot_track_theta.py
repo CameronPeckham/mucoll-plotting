@@ -4,37 +4,56 @@ import uproot
 import awkward as ak
 import numpy as np
 import matplotlib.pyplot as plt
+import fastjet as fj
 
 
-def load_track_theta(
-    root_file,
-    tree_name="events",
-    begin_branch="AllTracks.trackStates_begin",
-    tanlambda_branch="_AllTracks_trackStates.tanLambda",
-):
+def load_track_theta(root_file):
     """
     Return a 1D NumPy array of reconstructed track polar angles theta
-    (in radians), using one track state per track selected by
+    (in radians), using the first track state for each track selected by
     AllTracks.trackStates_begin.
 
-    Track-state convention:
-        tanLambda = pz / pT
-        lambda = arctan(tanLambda)
-        theta = pi/2 - lambda
+    Method:
+        1. Select one track state per track using trackStates_begin.
+        2. Reconstruct a momentum direction from (phi, tanLambda):
+               px = cos(phi)
+               py = sin(phi)
+               pz = tanLambda
+           This corresponds to choosing pT = 1, which is sufficient because
+           theta depends only on direction, not overall momentum scale.
+        3. Build a massless FastJet PseudoJet and extract theta directly.
     """
     with uproot.open(root_file) as f:
-        tree = f[tree_name]
+        tree = f["events"]
 
-        trackstate_begin = tree[begin_branch].array(library="ak")
-        tanlambda_all = tree[tanlambda_branch].array(library="ak")
+        trackstate_begin = tree["AllTracks.trackStates_begin"].array(library="ak")
+        phi_all = tree["_AllTracks_trackStates.phi"].array(library="ak")
+        tanlambda_all = tree["_AllTracks_trackStates.tanLambda"].array(library="ak")
 
-        # Select one tanLambda per track using the begin index
-        tanlambda_per_track = tanlambda_all[trackstate_begin]
+        # _AllTracks_trackStates.phi uses separator zeros between each track, so add 1 to
+        # AllTracks.trackStates_begin to get the first track state. 
+        # Select first track state for each track (awkward arrays allow for layered masking)
+        phi = phi_all[trackstate_begin + 1]
+        tanlambda = tanlambda_all[trackstate_begin]
 
-        lam = np.arctan(tanlambda_per_track)
-        theta = (np.pi / 2.0) - lam
+        # Build momentum components with arbitrary pT = 1
+        px = np.cos(phi)
+        py = np.sin(phi)
+        pz = tanlambda
+        E = np.sqrt(px**2 + py**2 + pz**2)
 
-    return ak.to_numpy(ak.flatten(theta))
+        # Flatten event structure
+        px_flat = ak.to_numpy(ak.flatten(px))
+        py_flat = ak.to_numpy(ak.flatten(py))
+        pz_flat = ak.to_numpy(ak.flatten(pz))
+        E_flat = ak.to_numpy(ak.flatten(E))
+
+        theta = np.array(
+            [fj.PseudoJet(px_i, py_i, pz_i, E_i).theta()
+             for px_i, py_i, pz_i, E_i in zip(px_flat, py_flat, pz_flat, E_flat)]
+        )
+
+    return theta
 
 
 def plot_track_theta(root_file, output_dir, filename):

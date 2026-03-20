@@ -6,25 +6,22 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def load_track_phi(
-    root_file,
-    tree_name="events",
-    begin_branch="AllTracks.trackStates_begin",
-    phi_branch="_AllTracks_trackStates.phi",
-):
+def load_track_phi(root_file):
     """
     Return a 1D NumPy array of reconstructed track azimuthal angles phi
     (in radians), using one track state per track selected by
     AllTracks.trackStates_begin.
     """
     with uproot.open(root_file) as f:
-        tree = f[tree_name]
+        tree = f["events"]
 
-        trackstate_begin = tree[begin_branch].array(library="ak")
-        phi_all = tree[phi_branch].array(library="ak")
+        trackstate_begin = tree["AllTracks.trackStates_begin"].array(library="ak")
+        phi_all = tree["_AllTracks_trackStates.phi"].array(library="ak")
 
-        # Select one phi per track using the begin index
-        phi_per_track = phi_all[trackstate_begin]
+        # Select first track state for each track (awkward arrays allow for layered masking).
+        # AllTracks.trackStates_begin gives indices for separator zeros between each track,
+        # so add 1 for the first track state.
+        phi_per_track = phi_all[trackstate_begin + 1]
 
     return ak.to_numpy(ak.flatten(phi_per_track))
 
@@ -41,27 +38,23 @@ def plot_track_phi(root_file, output_dir, filename):
 
     phi = load_track_phi(root_file)
 
-    if len(phi) == 0:
-        raise ValueError("No valid track-phi entries were found in the input file.")
-
     bins = np.linspace(-np.pi, np.pi, 51)
 
-    plt.figure()
-    plt.hist(phi, bins=bins)
-    plt.xlabel(r"Track azimuthal angle $\phi$ [rad]")
-    plt.ylabel("Tracks")
-    plt.title("Track Azimuthal-Angle Distribution")
-    plt.tight_layout()
+    fig, ax = plt.subplots()
+    ax.hist(phi, bins=bins)
+    ax.set_xlabel(r"$\phi$ [rad]")
+    ax.set_ylabel("Tracks")
+    ax.set_title("Track Azimuthal-Angle Distribution")
+    fig.tight_layout()
 
     pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
     png_path = os.path.join(png_dir, f"{filename}.png")
 
-    plt.savefig(pdf_path)
-    plt.savefig(png_path)
+    fig.savefig(pdf_path)
+    fig.savefig(png_path)
     plt.close()
 
     print(f"Read track phi values from {root_file}")
     print(f"Number of track entries: {len(phi)}")
-    print(f"Mean phi: {np.mean(phi):.3f} rad")
     print(f"Saved: {pdf_path}")
     print(f"Saved: {png_path}")
