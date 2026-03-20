@@ -8,9 +8,9 @@ import matplotlib.pyplot as plt
 
 def load_track_phi(root_file):
     """
-    Return a 1D NumPy array of reconstructed track azimuthal angles phi
-    (in radians), using one track state per track selected by
-    AllTracks.trackStates_begin.
+    Return a 1D NumPy array of reconstructed track polar angles theta
+    (in radians), using the interaction point track state for each track 
+    selected by AllTracks.trackStates_begin + 1.
     """
     with uproot.open(root_file) as f:
         tree = f["events"]

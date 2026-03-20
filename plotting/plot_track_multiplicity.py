@@ -5,7 +5,6 @@ import awkward as ak
 import numpy as np
 import matplotlib.pyplot as plt
 
-root_file = "/users/ccpeckha/data/mucoll/ccpeckha/jobs/job_0_WW/reco_output_0.edm4hep.root"
 
 def load_track_multiplicity(root_file):
     """
@@ -23,7 +22,6 @@ def load_track_multiplicity(root_file):
     
     return ak.to_numpy(ak.num(tracks_type))
 
-load_track_multiplicity(root_file)
 
 def plot_track_multiplicity(root_file, output_dir, filename):
     """

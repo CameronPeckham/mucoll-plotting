@@ -12,5 +12,5 @@ plots:
   # - name: track_multiplicity
   # - name: cluster_multiplicity
   # - name: pfo_multiplicity
-  # - name: track_theta
-  - name: track_phi
+  - name: track_theta
+  # - name: track_phi
