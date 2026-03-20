@@ -1,7 +1,12 @@
 
-input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_0_WW/reco_output_0.edm4hep.root
-output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
+# input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_0_WW/reco_output_0.edm4hep.root
+# output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
+
+input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/job_0_WW/reco_output_0.edm4hep.root
+output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots
+
 job_id: W10
+
 
 plots:
   # - name: track_multiplicity

@@ -18,12 +18,10 @@ def load_track_phi(root_file):
         trackstate_begin = tree["AllTracks.trackStates_begin"].array(library="ak")
         phi_all = tree["_AllTracks_trackStates.phi"].array(library="ak")
 
-        # Select first track state for each track (awkward arrays allow for layered masking).
-        # AllTracks.trackStates_begin gives indices for separator zeros between each track,
-        # so add 1 for the first track state.
-        phi_per_track = phi_all[trackstate_begin + 1]
+        # Select interaction point (index 1) for each track (awkward arrays allow for layered masking)
+        phi = phi_all[trackstate_begin + 1]
 
-    return ak.to_numpy(ak.flatten(phi_per_track))
+    return ak.to_numpy(ak.flatten(phi))
 
 
 def plot_track_phi(root_file, output_dir, filename):
@@ -42,7 +40,7 @@ def plot_track_phi(root_file, output_dir, filename):
 
     fig, ax = plt.subplots()
     ax.hist(phi, bins=bins)
-    ax.set_xlabel(r"$\phi$ [rad]")
+    ax.set_xlabel(r"Azimuthal-Angle $\phi$ [rad]")
     ax.set_ylabel("Tracks")
     ax.set_title("Track Azimuthal-Angle Distribution")
     fig.tight_layout()

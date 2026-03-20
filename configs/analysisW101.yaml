@@ -1,0 +1,16 @@
+
+# input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_0_WW/reco_output_0.edm4hep.root
+# output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
+
+input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/job_1_WW/reco_output_1.edm4hep.root
+output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots
+
+job_id: W101
+
+
+plots:
+  # - name: track_multiplicity
+  # - name: cluster_multiplicity
+  # - name: pfo_multiplicity
+  # - name: track_theta
+  - name: track_phi
