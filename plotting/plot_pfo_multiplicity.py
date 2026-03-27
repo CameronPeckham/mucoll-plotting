@@ -6,7 +6,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 
-def load_pfo_multiplicity(root_file, tree_name="events", pfo_collection="PandoraPFOs"):
+def load_pfo_multiplicity(root_file):
     """
     Return a 1D NumPy array where each entry is the number of reconstructed
     particle-flow objects in one event.
