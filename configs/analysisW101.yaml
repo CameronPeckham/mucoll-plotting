@@ -3,7 +3,7 @@
 # output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
 
 input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/job_1_WW/reco_output_1.edm4hep.root
-output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots
+output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/job_1_WW
 
 job_id: W101
 
@@ -12,5 +12,12 @@ plots:
   # - name: track_multiplicity
   # - name: cluster_multiplicity
   # - name: pfo_multiplicity
-  - name: track_theta
+  - name: mcparticle_multiplicity
+  # - name: track_theta
+  # - name: cluster_theta
   # - name: track_phi
+  # - name: cluster_phi
+  # - name: pfo_thrust
+  # - name: mcparticle_thrust
+  # - name: pfo_vs_mcparticle_thrust
+  
