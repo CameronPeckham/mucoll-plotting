@@ -9,5 +9,8 @@ root_file = "/Users/cameronpeckham/Documents/Research/mucoll/jobs/job_0_WW/reco_
 
 
 with uproot.open(root_file) as f:
-    gen_status = f["events"]["MCParticles"]["MCParticles.generatorStatus"].array(library="ak")
-    print(gen_status.show())
+    test = f["events"]["PandoraPFOs"]
+    print(test.keys())
+
+
+# Linearised sphericity tensor

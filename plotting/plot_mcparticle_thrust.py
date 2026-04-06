@@ -6,7 +6,9 @@ import matplotlib.pyplot as plt
 
 
 def _unit_vector(vec):
-    """Return vec / |vec| for a nonzero 3-vector."""
+    """
+    Return vec / |vec| for a nonzero 3-vector.
+    """
     norm = np.linalg.norm(vec)
     if norm == 0.0:
         raise ValueError("cannot normalize a zero vector")
@@ -60,22 +62,17 @@ def _iterative_thrust_fallback(momenta, max_iterations=100, tolerance=1e-12):
 
 def compute_thrust(momenta):
     """
-    Compute event thrust with a deterministic routine modeled on Rivet's
-    Thrust.cc implementation.
+    Compute event thrust with a routine modeled by Andy Buckley's
+    Thrust.cc implementation in Rivet.
 
-    Parameters
-    ----------
-    momenta : ndarray of shape (N, 3)
-        Three-momenta of the input objects in one event.
+    Parameters:
+    - momenta : ndarray of shape (N, 3). Three-momenta of particles in one event.
 
     Notes
-    -----
-    This follows the same overall structure as Rivet:
-    - special cases for 2 and 3 particles,
-    - otherwise a pairwise candidate-axis search based on sign-assigned sums.
-
-    A small fallback iterative solver is kept only for degenerate cases where
-    all candidate cross products vanish numerically.
+    - There are special cases for 2 and 3 particles.
+    - The general case is a pairwise candidate-axis search based on sign-assigned sums.
+    - A small fallback iterative solver is kept only for degenerate cases where all
+      candidate cross products vanish numerically.
     """
     p = np.asarray(momenta, dtype=float)
     if p.ndim != 2 or p.shape[1] != 3:
@@ -147,10 +144,9 @@ def compute_thrust(momenta):
 def load_mcparticle_one_minus_thrust(root_file):
     """
     Return a 1D NumPy array whose entries are (1 - T) for each event,
-    using stable MCParticles as the input objects.
+    using final-state MCParticles as the input objects.
 
-    Notes
-    -----
+    Notes:
     - We select generator-level final-state particles with generatorStatus == 1.
     - This keeps the plot at truth level rather than detector-reconstruction level.
     """
@@ -197,6 +193,7 @@ def plot_mcparticle_thrust(root_file, output_dir, filename):
 
     fig, ax = plt.subplots()
     ax.hist(one_minus_thrust, bins=bins)
+    ax.set_yscale("log")
     ax.set_xlabel(r"$1 - T$")
     ax.set_ylabel("Events")
     ax.set_title("MCParticle Thrust")
