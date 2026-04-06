@@ -1,6 +1,40 @@
 import argparse
 import yaml
 
+from plotting.workflows.plot_cluster_multiplicity import plot_cluster_multiplicity
+from plotting.workflows.plot_cluster_phi import plot_cluster_phi
+from plotting.workflows.plot_cluster_theta import plot_cluster_theta
+from plotting.workflows.plot_mcparticle_multiplicity import plot_mcparticle_multiplicity
+from plotting.workflows.plot_mcparticle_phi import plot_mcparticle_phi
+from plotting.workflows.plot_mcparticle_theta import plot_mcparticle_theta
+from plotting.workflows.plot_mcparticle_thrust import plot_mcparticle_thrust
+from plotting.workflows.plot_pfo_multiplicity import plot_pfo_multiplicity
+from plotting.workflows.plot_pfo_phi import plot_pfo_phi
+from plotting.workflows.plot_pfo_theta import plot_pfo_theta
+from plotting.workflows.plot_pfo_thrust import plot_pfo_thrust
+from plotting.workflows.plot_pfo_vs_mcparticle_thrust import plot_pfo_vs_mcparticle_thrust
+from plotting.workflows.plot_track_multiplicity import plot_track_multiplicity
+from plotting.workflows.plot_track_phi import plot_track_phi
+from plotting.workflows.plot_track_theta import plot_track_theta
+
+PLOT_REGISTRY = {
+    "cluster_multiplicity": plot_cluster_multiplicity,
+    "cluster_phi": plot_cluster_phi,
+    "cluster_theta": plot_cluster_theta,
+    "mcparticle_multiplicity": plot_mcparticle_multiplicity,
+    "mcparticle_phi": plot_mcparticle_phi,
+    "mcparticle_theta": plot_mcparticle_theta,
+    "mcparticle_thrust": plot_mcparticle_thrust,
+    "pfo_multiplicity": plot_pfo_multiplicity,
+    "pfo_phi": plot_pfo_phi,
+    "pfo_theta": plot_pfo_theta,
+    "pfo_thrust": plot_pfo_thrust,
+    "pfo_vs_mcparticle_thrust": plot_pfo_vs_mcparticle_thrust,
+    "track_multiplicity": plot_track_multiplicity,
+    "track_phi": plot_track_phi,
+    "track_theta": plot_track_theta,
+}
+
 
 def main():
     parser = argparse.ArgumentParser()
@@ -15,84 +49,9 @@ def main():
     job_id = config["job_id"]
 
     for plot in config["plots"]:
-        
-        if plot["name"] == "cluster_multiplicity":
-            from plotting.plot_cluster_multiplicity import plot_cluster_multiplicity
-            filename = f'{plot["name"]}_{job_id}'
-            plot_cluster_multiplicity(root_file, output_dir, filename)
-        
-        if plot["name"] == "cluster_phi":
-            from plotting.plot_cluster_phi import plot_cluster_phi
-            filename = f'{plot["name"]}_{job_id}'
-            plot_cluster_phi(root_file, output_dir, filename)
-
-        if plot["name"] == "cluster_theta":
-            from plotting.plot_cluster_theta import plot_cluster_theta
-            filename = f'{plot["name"]}_{job_id}'
-            plot_cluster_theta(root_file, output_dir, filename)
-
-
-        if plot["name"] == "mcparticle_multiplicity":
-            from plotting.plot_mcparticle_multiplicity import plot_mcparticle_multiplicity
-            filename = f'{plot["name"]}_{job_id}'
-            plot_mcparticle_multiplicity(root_file, output_dir, filename)
-
-        if plot["name"] == "mcparticle_phi":
-            from plotting.plot_mcparticle_phi import plot_mcparticle_phi
-            filename = f'{plot["name"]}_{job_id}'
-            plot_mcparticle_phi(root_file, output_dir, filename)
-
-        if plot["name"] == "mcparticle_theta":
-            from plotting.plot_mcparticle_theta import plot_mcparticle_theta
-            filename = f'{plot["name"]}_{job_id}'
-            plot_mcparticle_theta(root_file, output_dir, filename)
-
-        if plot["name"] == "mcparticle_thrust":
-            from plotting.plot_mcparticle_thrust import plot_mcparticle_thrust
-            filename = f'{plot["name"]}_{job_id}'
-            plot_mcparticle_thrust(root_file, output_dir, filename)
-
-
-        if plot["name"] == "pfo_multiplicity":
-            from plotting.plot_pfo_multiplicity import plot_pfo_multiplicity
-            filename = f'{plot["name"]}_{job_id}'
-            plot_pfo_multiplicity(root_file, output_dir, filename)
-
-        if plot["name"] == "pfo_phi":
-            from plotting.plot_pfo_phi import plot_pfo_phi
-            filename = f'{plot["name"]}_{job_id}'
-            plot_pfo_phi(root_file, output_dir, filename)
-
-        if plot["name"] == "pfo_theta":
-            from plotting.plot_pfo_theta import plot_pfo_theta
-            filename = f'{plot["name"]}_{job_id}'
-            plot_pfo_theta(root_file, output_dir, filename)
-
-        if plot["name"] == "pfo_thrust":
-            from plotting.plot_pfo_thrust import plot_pfo_thrust
-            filename = f'{plot["name"]}_{job_id}'
-            plot_pfo_thrust(root_file, output_dir, filename)
-
-        if plot["name"] == "pfo_vs_mcparticle_thrust":
-            from plotting.plot_pfo_vs_mcparticle_thrust import plot_pfo_vs_mcparticle_thrust
-            filename = f'{plot["name"]}_{job_id}'
-            plot_pfo_vs_mcparticle_thrust(root_file, output_dir, filename)
-
-
-        if plot["name"] == "track_multiplicity":
-            from plotting.plot_track_multiplicity import plot_track_multiplicity
-            filename = f'{plot["name"]}_{job_id}'
-            plot_track_multiplicity(root_file, output_dir, filename)
-
-        if plot["name"] == "track_phi":
-            from plotting.plot_track_phi import plot_track_phi
-            filename = f'{plot["name"]}_{job_id}'
-            plot_track_phi(root_file, output_dir, filename)
-
-        if plot["name"] == "track_theta":
-            from plotting.plot_track_theta import plot_track_theta
-            filename = f'{plot["name"]}_{job_id}'
-            plot_track_theta(root_file, output_dir, filename)
+        name = plot["name"]
+        filename = f"{name}_{job_id}"
+        PLOT_REGISTRY[name](root_file, output_dir, filename)
 
 
 if __name__ == "__main__":

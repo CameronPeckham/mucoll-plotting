@@ -1,29 +1,20 @@
-import os
-import uproot
+"""Compute one physics quantity from arrays returned by a selector.
+"""
+
 import awkward as ak
 import numpy as np
-import matplotlib.pyplot as plt
-
 
 
 def _unit_vector(vec):
-    """
-    Return vec / |vec| for a nonzero 3-vector.
-    """
+    # Normalize a nonzero candidate axis before projecting momenta onto it.
     norm = np.linalg.norm(vec)
     if norm == 0.0:
         raise ValueError("cannot normalize a zero vector")
     return vec / norm
 
 
-
 def _iterative_thrust_fallback(momenta, max_iterations=100, tolerance=1e-12):
-    """
-    Fallback maximizer for degenerate configurations.
-
-    This is only used when the deterministic Rivet-like search becomes
-    ill-defined, for example for exactly coplanar or collinear inputs.
-    """
+    # Use a simple sign-iteration method only when the main deterministic search is degenerate.
     p = np.asarray(momenta, dtype=float)
     denominator = np.sum(np.linalg.norm(p, axis=1))
     if denominator == 0.0:
@@ -53,50 +44,34 @@ def _iterative_thrust_fallback(momenta, max_iterations=100, tolerance=1e-12):
                 axis = updated_axis
                 break
             axis = updated_axis
-
         thrust = np.sum(np.abs(p @ axis)) / denominator
         best_thrust = max(best_thrust, thrust)
-
     return best_thrust
 
 
-
 def compute_thrust(momenta):
-    """
-    Compute event thrust with a routine modeled by Andy Buckley's
-    Thrust.cc implementation in Rivet.
-
-    Parameters:
-    - momenta : ndarray of shape (N, 3). Three-momenta of particles in
-                one event.
-
-    Notes
-    - There are special cases for 2 and 3 particles.
-    - The general case is a pairwise candidate-axis search based on
-      sign-assigned sums.
-    - A small fallback iterative solver is kept only for degenerate cases
-      where all candidate cross products vanish numerically.
-    """
+    # Compute the event thrust T from an array of 3-momenta with shape (N, 3).
     p = np.asarray(momenta, dtype=float)
     if p.ndim != 2 or p.shape[1] != 3:
         raise ValueError("momenta must have shape (N, 3)")
 
     magnitudes = np.linalg.norm(p, axis=1)
+        # Remove zero-momentum entries so they do not affect candidate-axis construction.
     mask = magnitudes > 0.0
     p = p[mask]
     magnitudes = magnitudes[mask]
 
     n_particles = len(p)
-    if n_particles == 0:
-        return np.nan
     if n_particles < 2:
         return np.nan
 
     momentum_sum = np.sum(magnitudes)
-
+    if momentum_sum == 0.0:
+        return np.nan
+        # A two-particle event is perfectly pencil-like, so T = 1 exactly.
     if n_particles == 2:
         return 1.0
-
+    # Rivet uses a special three-particle shortcut, which we keep here for consistency.
     if n_particles == 3:
         order = np.argsort(np.sum(p * p, axis=1))[::-1]
         p_sorted = p[order]
@@ -104,16 +79,12 @@ def compute_thrust(momenta):
 
     best_val = 0.0
     best_axis = None
-
-    # Rivet-like general search:
-    # choose a pair (j, k), define tv = p_j x p_k, sign all remaining momenta
-    # according to p_l · tv, then test the four combinations +/- p_j +/- p_k.
+        # In the general case, scan over pairs of particles to build candidate thrust axes.
     for k in range(1, n_particles):
         for j in range(k):
             tv = np.cross(p[j], p[k])
             if np.linalg.norm(tv) == 0.0:
                 continue
-
             ptot = np.zeros(3, dtype=float)
             for l in range(n_particles):
                 if l == j or l == k:
@@ -122,14 +93,12 @@ def compute_thrust(momenta):
                     ptot += p[l]
                 else:
                     ptot -= p[l]
-
             candidates = [
                 ptot - p[j] - p[k],
                 ptot - p[j] + p[k],
                 ptot + p[j] - p[k],
                 ptot + p[j] + p[k],
             ]
-
             for candidate in candidates:
                 tval = np.dot(candidate, candidate)
                 if tval > best_val:
@@ -143,65 +112,31 @@ def compute_thrust(momenta):
     return np.sum(np.abs(p @ axis)) / momentum_sum
 
 
+class OneMinusThrustObservable:
+    name = "one_minus_thrust"
+    xlabel = r"$1 - T$"
 
-def load_one_minus_thrust(root_file):
-    """
-    Return a 1D NumPy array whose entries are (1 - T) for each event,
-    using reconstructed PandoraPFOs as the input objects.
-    """
-    with uproot.open(root_file) as f:
-        tree = f["events"]
-
-        px_all = tree["PandoraPFOs"]["PandoraPFOs.momentum.x"].array(library="ak")
-        py_all = tree["PandoraPFOs"]["PandoraPFOs.momentum.y"].array(library="ak")
-        pz_all = tree["PandoraPFOs"]["PandoraPFOs.momentum.z"].array(library="ak")
-
-    values = []
-
-    for px_evt, py_evt, pz_evt in zip(px_all, py_all, pz_all):
-        px = ak.to_numpy(px_evt)
-        py = ak.to_numpy(py_evt)
-        pz = ak.to_numpy(pz_evt)
-
-        momenta = np.column_stack((px, py, pz))
-        thrust = compute_thrust(momenta)
-
-        if np.isfinite(thrust):
-            values.append(1.0 - thrust)
-
-    return np.asarray(values)
-
-
-
-def plot_pfo_thrust(root_file, output_dir, filename):
-    """
-    Make and save a histogram of the event-shape variable (1 - T).
-    """
-    pdf_dir = os.path.join(output_dir, "pdf")
-    png_dir = os.path.join(output_dir, "png")
-
-    os.makedirs(pdf_dir, exist_ok=True)
-    os.makedirs(png_dir, exist_ok=True)
-
-    one_minus_thrust = load_one_minus_thrust(root_file)
-
-    bins = np.linspace(0.0, 0.5, 51)
-
-    fig, ax = plt.subplots()
-    ax.hist(one_minus_thrust, bins=bins)
-    ax.set_yscale("log")
-    ax.set_xlabel(r"$1 - T$")
-    ax.set_ylabel("Events")
-    ax.set_title("Thrust")
-    fig.tight_layout()
-
-    pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
-    png_path = os.path.join(png_dir, f"{filename}.png")
-
-    fig.savefig(pdf_path)
-    fig.savefig(png_path)
-    plt.close(fig)
-
-    print(f"Read {len(one_minus_thrust)} events from {root_file}")
-    print(f"Saved: {pdf_path}")
-    print(f"Saved: {png_path}")
+    def compute_from_events(self, px_all, py_all, pz_all, status_all=None, require_status_one=False):
+        values = []
+        if status_all is None:
+            iterator = zip(px_all, py_all, pz_all)
+            for px_evt, py_evt, pz_evt in iterator:
+                px = ak.to_numpy(px_evt)
+                py = ak.to_numpy(py_evt)
+                pz = ak.to_numpy(pz_evt)
+                momenta = np.column_stack((px, py, pz))
+                thrust = compute_thrust(momenta)
+                if np.isfinite(thrust):
+                    values.append(1.0 - thrust)
+        else:
+            iterator = zip(px_all, py_all, pz_all, status_all)
+            for px_evt, py_evt, pz_evt, status_evt in iterator:
+                mask = (status_evt == 1) if require_status_one else np.ones(len(px_evt), dtype=bool)
+                px = ak.to_numpy(px_evt[mask])
+                py = ak.to_numpy(py_evt[mask])
+                pz = ak.to_numpy(pz_evt[mask])
+                momenta = np.column_stack((px, py, pz))
+                thrust = compute_thrust(momenta)
+                if np.isfinite(thrust):
+                    values.append(1.0 - thrust)
+        return np.asarray(values)
