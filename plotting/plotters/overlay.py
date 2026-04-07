@@ -1,13 +1,9 @@
-"""Generic plotting helpers shared by many workflows.
-"""
-
 import os
 import matplotlib.pyplot as plt
 
 
-def plot_overlay_hist1d(values_a, values_b, bins, xlabel, ylabel, title, label_a, label_b, output_dir, filename, yscale=None, hist_kwargs=None):
-    hist_kwargs = hist_kwargs or {"histtype": "step", "linewidth": 1.5}
-
+def plot_overlay_hist1d(values_a, values_b, bins, xlabel, ylabel, title, output_dir, filename,
+                        label_a, label_b, yscale=None):
     pdf_dir = os.path.join(output_dir, "pdf")
     png_dir = os.path.join(output_dir, "png")
 
@@ -15,13 +11,13 @@ def plot_overlay_hist1d(values_a, values_b, bins, xlabel, ylabel, title, label_a
     os.makedirs(png_dir, exist_ok=True)
 
     fig, ax = plt.subplots()
-    ax.hist(values_a, bins=bins, label=label_a, **hist_kwargs)
-    ax.hist(values_b, bins=bins, label=label_b, **hist_kwargs)
-    if yscale is not None:
-        ax.set_yscale(yscale)
+    ax.hist(values_a, bins=bins, histtype="step", linewidth=1.5, label=label_a)
+    ax.hist(values_b, bins=bins, histtype="step", linewidth=1.5, label=label_b)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_title(title)
+    if yscale is not None:
+        ax.set_yscale(yscale)
     ax.legend()
     fig.tight_layout()
 

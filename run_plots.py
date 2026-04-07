@@ -1,38 +1,110 @@
 import argparse
 import yaml
 
-from plotting.workflows.plot_cluster_multiplicity import plot_cluster_multiplicity
-from plotting.workflows.plot_cluster_phi import plot_cluster_phi
-from plotting.workflows.plot_cluster_theta import plot_cluster_theta
-from plotting.workflows.plot_mcparticle_multiplicity import plot_mcparticle_multiplicity
-from plotting.workflows.plot_mcparticle_phi import plot_mcparticle_phi
-from plotting.workflows.plot_mcparticle_theta import plot_mcparticle_theta
-from plotting.workflows.plot_mcparticle_thrust import plot_mcparticle_thrust
-from plotting.workflows.plot_pfo_multiplicity import plot_pfo_multiplicity
-from plotting.workflows.plot_pfo_phi import plot_pfo_phi
-from plotting.workflows.plot_pfo_theta import plot_pfo_theta
-from plotting.workflows.plot_pfo_thrust import plot_pfo_thrust
-from plotting.workflows.plot_pfo_vs_mcparticle_thrust import plot_pfo_vs_mcparticle_thrust
-from plotting.workflows.plot_track_multiplicity import plot_track_multiplicity
-from plotting.workflows.plot_track_phi import plot_track_phi
-from plotting.workflows.plot_track_theta import plot_track_theta
+from plotting.selectors.pfo import PFOSelector
+from plotting.selectors.mcparticle import MCParticleFinalStateSelector
+from plotting.selectors.cluster import ClusterSelector
+from plotting.selectors.track import TrackSelector
+from plotting.observables.phi import PhiObservable
+from plotting.observables.theta import ThetaObservable
+from plotting.observables.multiplicity import MultiplicityObservable
+from plotting.observables.event_shapes import (
+    OneMinusThrustObservable,
+    TransverseThrustObservable,
+    ThrustMinorObservable,
+    SphericityObservable,
+    AplanarityObservable,
+    TransverseSphericityObservable,
+    CParameterObservable,
+    DParameterObservable,
+)
+from plotting.workflows import plot_object_distribution, plot_event_distribution, compare_event_distribution
 
-PLOT_REGISTRY = {
-    "cluster_multiplicity": plot_cluster_multiplicity,
-    "cluster_phi": plot_cluster_phi,
-    "cluster_theta": plot_cluster_theta,
-    "mcparticle_multiplicity": plot_mcparticle_multiplicity,
-    "mcparticle_phi": plot_mcparticle_phi,
-    "mcparticle_theta": plot_mcparticle_theta,
-    "mcparticle_thrust": plot_mcparticle_thrust,
-    "pfo_multiplicity": plot_pfo_multiplicity,
-    "pfo_phi": plot_pfo_phi,
-    "pfo_theta": plot_pfo_theta,
-    "pfo_thrust": plot_pfo_thrust,
-    "pfo_vs_mcparticle_thrust": plot_pfo_vs_mcparticle_thrust,
-    "track_multiplicity": plot_track_multiplicity,
-    "track_phi": plot_track_phi,
-    "track_theta": plot_track_theta,
+
+SELECTORS = {
+    "pfo": PFOSelector,
+    "mcparticle_final_state": MCParticleFinalStateSelector,
+    "cluster": ClusterSelector,
+    "track": TrackSelector,
+}
+
+OBSERVABLES = {
+    "phi": PhiObservable,
+    "theta": ThetaObservable,
+    "multiplicity": MultiplicityObservable,
+    "thrust": OneMinusThrustObservable,
+    "transverse_thrust": TransverseThrustObservable,
+    "thrust_minor": ThrustMinorObservable,
+    "sphericity": SphericityObservable,
+    "aplanarity": AplanarityObservable,
+    "transverse_sphericity": TransverseSphericityObservable,
+    "c_parameter": CParameterObservable,
+    "d_parameter": DParameterObservable,
+}
+
+
+def make_selector(name):
+    return SELECTORS[name]()
+
+
+def make_observable(name):
+    return OBSERVABLES[name]()
+
+
+def _default_bins(plot_cfg, observable, values=None):
+    if "bins" in plot_cfg:
+        return plot_cfg["bins"]
+    try:
+        return observable.default_bins(values)
+    except TypeError:
+        return observable.default_bins()
+
+
+def run_object_distribution(root_file, output_dir, job_id, plot_cfg):
+    selector = make_selector(plot_cfg["selector"])
+    observable = make_observable(plot_cfg["observable"])
+    filename = plot_cfg.get("filename", f"{selector.name}_{observable.name}_{job_id}")
+    title = plot_cfg.get("title")
+    bins = _default_bins(plot_cfg, observable)
+    plot_object_distribution.run(root_file, output_dir, filename, selector, observable, bins, title=title)
+
+
+def run_event_distribution(root_file, output_dir, job_id, plot_cfg):
+    selector = make_selector(plot_cfg["selector"])
+    observable = make_observable(plot_cfg["observable"])
+    values = observable.compute(selector, root_file)
+    bins = _default_bins(plot_cfg, observable, values=values)
+    filename = plot_cfg.get("filename", f"{selector.name}_{observable.name}_{job_id}")
+    title = plot_cfg.get("title")
+    yscale = plot_cfg.get("yscale")
+    plot_event_distribution.run(root_file, output_dir, filename, selector, observable, bins, title=title, yscale=yscale)
+
+
+def run_compare_event_distribution(root_file, output_dir, job_id, plot_cfg):
+    selector_a = make_selector(plot_cfg["selector_a"])
+    selector_b = make_selector(plot_cfg["selector_b"])
+    observable = make_observable(plot_cfg["observable"])
+    bins = _default_bins(plot_cfg, observable)
+    filename = plot_cfg.get("filename", f"{selector_a.name}_vs_{selector_b.name}_{observable.name}_{job_id}")
+    compare_event_distribution.run(
+        root_file,
+        output_dir,
+        filename,
+        selector_a,
+        selector_b,
+        observable,
+        bins,
+        title=plot_cfg.get("title"),
+        yscale=plot_cfg.get("yscale"),
+        label_a=plot_cfg.get("label_a"),
+        label_b=plot_cfg.get("label_b"),
+    )
+
+
+RUNNERS = {
+    "object_distribution": run_object_distribution,
+    "event_distribution": run_event_distribution,
+    "compare_event_distribution": run_compare_event_distribution,
 }
 
 
@@ -49,9 +121,7 @@ def main():
     job_id = config["job_id"]
 
     for plot in config["plots"]:
-        name = plot["name"]
-        filename = f"{name}_{job_id}"
-        PLOT_REGISTRY[name](root_file, output_dir, filename)
+        RUNNERS[plot["name"]](root_file, output_dir, job_id, plot)
 
 
 if __name__ == "__main__":

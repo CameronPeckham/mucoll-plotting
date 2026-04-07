@@ -1,22 +1,58 @@
 
-# input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_0_WW/reco_output_0.edm4hep.root
-# output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
+input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/job_2-3_WW/reco_output_2-3.root
+output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/test
 
-input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/job_0_WW/reco_output_0.edm4hep.root
-output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/job_0_WW
-
-job_id: W10
+job_id: T1003
 
 
 plots:
-  # - name: track_multiplicity
-  # - name: cluster_multiplicity
-  # - name: pfo_multiplicity
-  - name: mcparticle_multiplicity
-  # - name: track_theta
-  # - name: cluster_theta
-  # - name: track_phi
-  # - name: cluster_phi
-  # - name: pfo_thrust
-  # - name: mcparticle_thrust
-  # - name: pfo_vs_mcparticle_thrust
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  observable: thrust
+  yscale: log
+  title: PFO vs MCParticle Thrust
+  label_a: Reco PFO
+  label_b: Truth MCParticle
+
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  observable: transverse_thrust
+  yscale: log
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: thrust_minor
+#   yscale: log
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: sphericity
+#   yscale: log
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: aplanarity
+#   yscale: log
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: transverse_sphericity
+#   yscale: log
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: c_parameter
+#   yscale: log
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: d_parameter
+#   yscale: log
