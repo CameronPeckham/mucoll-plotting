@@ -6,20 +6,35 @@ job_id: T1003
 
 
 plots:
-- name: compare_event_distribution
-  selector_a: pfo
-  selector_b: mcparticle_final_state
-  observable: thrust
-  yscale: log
-  title: PFO vs MCParticle Thrust
-  label_a: Reco PFO
-  label_b: Truth MCParticle
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   selector_b_config:
+#     # Set this theta window to the same acceptance used by your PFOs.
+#     theta_min: 0.2
+#     theta_max: 2.94
+#   observable: thrust
+#   yscale: log
+#   title: PFO vs MCParticle Thrust
+#   label_a: Reco PFO
+#   label_b: Truth MCParticle
 
-- name: compare_event_distribution
-  selector_a: pfo
-  selector_b: mcparticle_final_state
-  observable: transverse_thrust
-  yscale: log
+- name: object_distribution
+  selector: pfo
+  observable: theta
+
+- name: object_distribution
+  selector: mcparticle_final_state
+  selector_config:
+    theta_min: 0.2
+    theta_max: 2.94
+  observable: theta
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   observable: transverse_thrust
+#   yscale: log
 
 # - name: compare_event_distribution
 #   selector_a: pfo

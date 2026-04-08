@@ -43,8 +43,9 @@ OBSERVABLES = {
 }
 
 
-def make_selector(name):
-    return SELECTORS[name]()
+def make_selector(name, config=None):
+    config = config or {}
+    return SELECTORS[name](**config)
 
 
 def make_observable(name):
@@ -61,7 +62,7 @@ def _default_bins(plot_cfg, observable, values=None):
 
 
 def run_object_distribution(root_file, output_dir, job_id, plot_cfg):
-    selector = make_selector(plot_cfg["selector"])
+    selector = make_selector(plot_cfg["selector"], plot_cfg.get("selector_config"))
     observable = make_observable(plot_cfg["observable"])
     filename = plot_cfg.get("filename", f"{selector.name}_{observable.name}_{job_id}")
     title = plot_cfg.get("title")
@@ -70,7 +71,7 @@ def run_object_distribution(root_file, output_dir, job_id, plot_cfg):
 
 
 def run_event_distribution(root_file, output_dir, job_id, plot_cfg):
-    selector = make_selector(plot_cfg["selector"])
+    selector = make_selector(plot_cfg["selector"], plot_cfg.get("selector_config"))
     observable = make_observable(plot_cfg["observable"])
     values = observable.compute(selector, root_file)
     bins = _default_bins(plot_cfg, observable, values=values)
@@ -81,8 +82,8 @@ def run_event_distribution(root_file, output_dir, job_id, plot_cfg):
 
 
 def run_compare_event_distribution(root_file, output_dir, job_id, plot_cfg):
-    selector_a = make_selector(plot_cfg["selector_a"])
-    selector_b = make_selector(plot_cfg["selector_b"])
+    selector_a = make_selector(plot_cfg["selector_a"], plot_cfg.get("selector_a_config"))
+    selector_b = make_selector(plot_cfg["selector_b"], plot_cfg.get("selector_b_config"))
     observable = make_observable(plot_cfg["observable"])
     bins = _default_bins(plot_cfg, observable)
     filename = plot_cfg.get("filename", f"{selector_a.name}_vs_{selector_b.name}_{observable.name}_{job_id}")
