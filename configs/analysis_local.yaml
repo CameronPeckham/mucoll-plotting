@@ -4,29 +4,41 @@ output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_1k
 
 job_id: WW_1k
 
+
 plots:
-- name: compare_event_distribution
-  selector_a: pfo
-  selector_b: mcparticle_final_state
-  selector_b_config:
-    theta_min: 15
-    theta_max: 165
-  observable: thrust
-  yscale: log
-  title: PFO vs MCParticle Thrust
-  label_a: Reco PFO
-  label_b: Truth MCParticle
+# - name: object_distribution
+#   selector: pfo
+#   observable: theta
 
 - name: object_distribution
   selector: pfo
-  observable: theta
+  observable: phi  
+
+# - name: object_distribution
+#   selector: mcparticle_final_state
+#   selector_config:
+#     theta_min: 15
+#     theta_max: 165
+#   observable: theta
 
 - name: object_distribution
   selector: mcparticle_final_state
   selector_config:
     theta_min: 15
     theta_max: 165
-  observable: theta
+  observable: phi
+
+# - name: compare_event_distribution
+#   selector_a: pfo
+#   selector_b: mcparticle_final_state
+#   selector_b_config:
+#     theta_min: 15
+#     theta_max: 165
+#   observable: thrust
+#   yscale: log
+#   title: PFO vs MCParticle Thrust
+#   label_a: Reco PFO
+#   label_b: Truth MCParticle
 
 - name: compare_event_distribution
   selector_a: pfo
@@ -34,41 +46,44 @@ plots:
   selector_b_config:
     theta_min: 15
     theta_max: 165
-  observable: transverse_thrust
+  observable: sphericity
   yscale: log
+  title: PFO vs MCParticle Sphericity
+  label_a: Reco PFO
+  label_b: Truth MCParticle
 
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: thrust_minor
-#   yscale: log
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: aplanarity
+  yscale: log
+  title: PFO vs MCParticle Aplanarity
+  label_a: Reco PFO
+  label_b: Truth MCParticle
 
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: sphericity
-#   yscale: log
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: c_parameter
+  yscale: log
+  title: PFO vs MCParticle C-Parameter
+  label_a: Reco PFO
+  label_b: Truth MCParticle
 
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: aplanarity
-#   yscale: log
-
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: transverse_sphericity
-#   yscale: log
-
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: c_parameter
-#   yscale: log
-
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: d_parameter
-#   yscale: log
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: d_parameter
+  yscale: log
+  title: PFO vs MCParticle D-Parameter
+  label_a: Reco PFO
+  label_b: Truth MCParticle
