@@ -1,23 +1,21 @@
 
-input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/job_2-3_WW/reco_output_2-3.root
-output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/test
+input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco
+output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_1k
 
-job_id: T1003
-
+job_id: WW_1k
 
 plots:
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   selector_b_config:
-#     # Set this theta window to the same acceptance used by your PFOs.
-#     theta_min: 0.2
-#     theta_max: 2.94
-#   observable: thrust
-#   yscale: log
-#   title: PFO vs MCParticle Thrust
-#   label_a: Reco PFO
-#   label_b: Truth MCParticle
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: thrust
+  yscale: log
+  title: PFO vs MCParticle Thrust
+  label_a: Reco PFO
+  label_b: Truth MCParticle
 
 - name: object_distribution
   selector: pfo
@@ -26,15 +24,18 @@ plots:
 - name: object_distribution
   selector: mcparticle_final_state
   selector_config:
-    theta_min: 0.2
-    theta_max: 2.94
+    theta_min: 15
+    theta_max: 165
   observable: theta
 
-# - name: compare_event_distribution
-#   selector_a: pfo
-#   selector_b: mcparticle_final_state
-#   observable: transverse_thrust
-#   yscale: log
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: transverse_thrust
+  yscale: log
 
 # - name: compare_event_distribution
 #   selector_a: pfo

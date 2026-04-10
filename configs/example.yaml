@@ -25,9 +25,9 @@ plots:
     selector_a: pfo
     selector_b: mcparticle_final_state
     selector_b_config:
-      # Replace these with the PFO acceptance limits you want to match.
-      theta_min: 0.2
-      theta_max: 2.94
+      # Replace these with the PFO acceptance limits in degrees.
+      theta_min: 15
+      theta_max: 165
     observable: thrust
     yscale: log
     title: PFO vs MCParticle Thrust

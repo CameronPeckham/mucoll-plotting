@@ -1,20 +1,89 @@
 
-input_file: /oscar/data/mleblan6/mucoll/ccpeckha/jobs/job_1_WW/reco_output_1.edm4hep.root
-output_dir: /oscar/data/mleblan6/mucoll/ccpeckha/plots
+input_file: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_10k/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_10k
 
-job_id: TEST
+job_id: WW_10k
 
 
 plots:
-  - name: event_distribution
-    selector: pfo
-    observable: multiplicity
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: thrust
+  yscale: log
+  title: PFO vs MCParticle Thrust
+  label_a: Reco PFO
+  label_b: Truth MCParticle
 
-  - name: object_distribution
-    selector: pfo
-    observable: phi
-    
-  - name: object_distribution
-    selector: pfo
-    observable: theta
-  
+- name: object_distribution
+  selector: pfo
+  observable: theta
+
+- name: object_distribution
+  selector: pfo
+  observable: phi  
+
+- name: object_distribution
+  selector: mcparticle_final_state
+  selector_config:
+    theta_min: 15
+    theta_max: 165
+  observable: theta
+
+- name: object_distribution
+  selector: mcparticle_final_state
+  selector_config:
+    theta_min: 15
+    theta_max: 165
+  observable: phi
+
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: sphericity
+  yscale: log
+  title: PFO vs MCParticle Sphericity
+  label_a: Reco PFO
+  label_b: Truth MCParticle
+
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: aplanarity
+  yscale: log
+  title: PFO vs MCParticle Aplanarity
+  label_a: Reco PFO
+  label_b: Truth MCParticle
+
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: c_parameter
+  yscale: log
+  title: PFO vs MCParticle C-Parameter
+  label_a: Reco PFO
+  label_b: Truth MCParticle
+
+- name: compare_event_distribution
+  selector_a: pfo
+  selector_b: mcparticle_final_state
+  selector_b_config:
+    theta_min: 15
+    theta_max: 165
+  observable: d_parameter
+  yscale: log
+  title: PFO vs MCParticle D-Parameter
+  label_a: Reco PFO
+  label_b: Truth MCParticle
