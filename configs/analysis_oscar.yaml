@@ -2,16 +2,22 @@
 input_file: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_10k/reco
 output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_10k
 
-job_id: WW_10k
+job_id: WW_10k_E
 
 
 plots:
 - name: object_distribution
   selector: pfo
+  selector_config:
+    theta_min: 15
+    theta_max: 165
   observable: theta
 
 - name: object_distribution
   selector: pfo
+  selector_config:
+    theta_min: 15
+    theta_max: 165
   observable: phi  
 
 - name: object_distribution
@@ -30,6 +36,9 @@ plots:
 
 - name: compare_event_distribution
   selector_a: pfo
+  selector_a_config:
+    theta_min: 15
+    theta_max: 165
   selector_b: mcparticle_final_state
   selector_b_config:
     theta_min: 15
@@ -42,6 +51,9 @@ plots:
 
 - name: compare_event_distribution
   selector_a: pfo
+  selector_a_config:
+    theta_min: 15
+    theta_max: 165
   selector_b: mcparticle_final_state
   selector_b_config:
     theta_min: 15
@@ -54,6 +66,9 @@ plots:
 
 - name: compare_event_distribution
   selector_a: pfo
+  selector_a_config:
+    theta_min: 15
+    theta_max: 165
   selector_b: mcparticle_final_state
   selector_b_config:
     theta_min: 15
@@ -66,6 +81,9 @@ plots:
 
 - name: compare_event_distribution
   selector_a: pfo
+  selector_a_config:
+    theta_min: 15
+    theta_max: 165
   selector_b: mcparticle_final_state
   selector_b_config:
     theta_min: 15
@@ -78,6 +96,9 @@ plots:
 
 - name: compare_event_distribution
   selector_a: pfo
+  selector_a_config:
+    theta_min: 15
+    theta_max: 165
   selector_b: mcparticle_final_state
   selector_b_config:
     theta_min: 15

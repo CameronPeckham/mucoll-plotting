@@ -100,6 +100,22 @@ Supports:
 
 Reads from `PandoraPFOs`.
 
+Optional selector config:
+
+- `theta_min`: minimum polar angle in degrees
+- `theta_max`: maximum polar angle in degrees
+
+These cuts are applied before computing the observable.
+
+Example:
+
+```yaml
+selector: pfo
+selector_config:
+  theta_min: 15
+  theta_max: 165
+```
+
 ### `mcparticle_final_state`
 
 Label: `MCParticles`
@@ -405,7 +421,12 @@ Example:
 
 ### `pfo`
 
-No selector-specific YAML fields.
+Supported selector config fields:
+
+- `theta_min`: minimum accepted theta in degrees
+- `theta_max`: maximum accepted theta in degrees
+
+These are optional. If you omit both, all PFOs are used.
 
 ### `cluster`
 
@@ -500,6 +521,7 @@ plots:
 ## Notes And Limitations
 
 - `phi` and `theta` are plotted in degrees.
+- `pfo` theta cuts are configured in degrees.
 - `mcparticle_final_state` theta cuts are configured in degrees.
 - `compare_event_distribution` is intended for event-level observables. It can technically be used with object-level observables, but the y-axis label will still be `Events`, so event-level quantities are the cleanest use.
 - Default bins are hard-coded in the observable classes unless you override them with `bins`.
