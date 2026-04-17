@@ -1,0 +1,12 @@
+# input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco
+# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_1k/barrel
+
+input_file: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_100k/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_100k/barrel
+
+job_id: WW_10k_B
+theta_cut: 40 # degrees
+
+workflows:
+  - angle_distributions
+  - event_shapes
