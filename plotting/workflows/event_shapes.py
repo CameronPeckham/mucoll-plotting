@@ -1,8 +1,8 @@
 import numpy as np
 
 from plotting.builders.cluster import ClusterBuilder
-# from plotting.builders.mcparticle import MCParticleBuilder
-# from plotting.builders.pfo import PFOBuilder
+from plotting.builders.mcparticle import MCParticleBuilder
+from plotting.builders.pfo import PFOBuilder
 # from plotting.builders.track import TrackBuilder
 
 from plotting.observables.thrust import compute_one_minus_thrust
@@ -17,8 +17,8 @@ from plotting.plotters.histograms import plot_histogram, plot_overlay_histogram
 
 def run(root_file, output_dir, job_id, theta_cut):
     cluster_events = ClusterBuilder(theta_cut=theta_cut).build(root_file)
-    # mcparticle_events = MCParticleBuilder(theta_cut=theta_cut).build(root_file)
-    # pfo_events = PFOBuilder(theta_cut=theta_cut).build(root_file)
+    mcparticle_events = MCParticleBuilder(theta_cut=theta_cut).build(root_file)
+    pfo_events = PFOBuilder(theta_cut=theta_cut).build(root_file)
     # track_events = TrackBuilder(theta_cut=theta_cut).build(root_file)
 
     plots = [
@@ -61,20 +61,20 @@ def run(root_file, output_dir, job_id, theta_cut):
 
     for compute_function, bins, name, xlabel, title in plots:
         cluster_values = compute_function(cluster_events)
-        # mc_values = compute_function(mcparticle_events)
-        # pfo_values = compute_function(pfo_events)
+        mc_values = compute_function(mcparticle_events)
+        pfo_values = compute_function(pfo_events)
         # track_values = compute_function(track_events)
 
-        # plot_overlay_histogram(
-        #     series_list=[mc_values, pfo_values],
-        #     labels=["MCParticle", "PFO"],
-        #     bins=bins,
-        #     output_dir=output_dir,
-        #     filename=f"mcparticle_vs_pfo_{name}_{job_id}",
-        #     title=f"MCParticle vs. PFO {title}",
-        #     xlabel=xlabel,
-        #     yscale="log",
-        # )
+        plot_overlay_histogram(
+            series_list=[pfo_values, mc_values],
+            labels=["PFO", "MCParticle"],
+            bins=bins,
+            output_dir=output_dir,
+            filename=f"pfo_vs_mcparticle_{name}_{job_id}",
+            title=f"PFO vs. MCParticle {title}",
+            xlabel=xlabel,
+            yscale="log",
+        )
 
         plot_histogram(
             values=cluster_values,
