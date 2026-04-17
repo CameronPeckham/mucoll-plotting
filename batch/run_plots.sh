@@ -5,5 +5,7 @@
 #SBATCH --time=04:00:00
 #SBATCH --mem=20G
 
-cd "$(dirname "$0")/.." || exit 1
-./.venv/bin/python run_plots.py --config configs/analysis_endcap.yaml
+cd /users/ccpeckha/work/bib/mucoll-plotting || exit 1
+
+/users/ccpeckha/work/bib/mucoll-plotting/.venv/bin/python run_plots.py --config configs/analysis_endcap.yaml
+/users/ccpeckha/work/bib/mucoll-plotting/.venv/bin/python run_plots.py --config configs/analysis_barrel.yaml
