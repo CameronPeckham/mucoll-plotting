@@ -3,7 +3,7 @@ import numpy as np
 from plotting.builders.cluster import ClusterBuilder
 from plotting.builders.mcparticle import MCParticleBuilder
 from plotting.builders.pfo import PFOBuilder
-# from plotting.builders.track import TrackBuilder
+from plotting.builders.track import TrackBuilder
 
 from plotting.observables.energy import (
     compute_object_energy,
@@ -11,88 +11,67 @@ from plotting.observables.energy import (
     compute_visible_energy,
     compute_ht,
 )
-from plotting.plotters.histograms import plot_histogram, plot_overlay_histogram
+from plotting.plotters.histograms import plot_overlay_histogram
 
 
 def run(root_file, output_dir, job_id, theta_cut):
-    collections = {
-        # "Track": TrackBuilder(theta_cut=theta_cut).build(root_file),
-        "Cluster": ClusterBuilder(theta_cut=theta_cut).build(root_file),
-        "PFO": PFOBuilder(theta_cut=theta_cut).build(root_file),
-        "MCParticle": MCParticleBuilder(theta_cut=theta_cut).build(root_file),
+    builders = {
+        "PFO": PFOBuilder(theta_cut=theta_cut),
+        "MCParticle": MCParticleBuilder(theta_cut=theta_cut),
+        "Cluster": ClusterBuilder(theta_cut=theta_cut),
+        "Track": TrackBuilder(theta_cut=theta_cut)
     }
 
-    plot_specs = [
+    events = {label: builder.build(root_file) for label, builder in builders.items()} 
+
+    plots = [
         {
             "compute": compute_object_energy,
-            "name": "object_energy",
             "bins": np.linspace(0.0, 500.0, 51),
-            "xlabel": "Energy [GeV]",
-            "ylabel": "Objects",
+            "file_name": "object_energy",
             "title": "Object Energy Distribution",
+            "xlabel": "Energy [GeV]",
+            "ylabel": "Objects"
         },
         {
             "compute": compute_object_pt,
-            "name": "object_pt",
             "bins": np.linspace(0.0, 500.0, 51),
-            "xlabel": r"$p_T$ [GeV]",
-            "ylabel": "Objects",
+            "file_name": "object_pt",
             "title": "Object Transverse Momentum Distribution",
+            "xlabel": r"$p_T$ [GeV]",
+            "ylabel": "Objects"
         },
         {
             "compute": compute_visible_energy,
-            "name": "visible_energy",
             "bins": np.linspace(0.0, 5000.0, 51),
-            "xlabel": "Visible Energy [GeV]",
-            "ylabel": "Events",
+            "file_name": "visible_energy",
             "title": "Visible Energy Distribution",
+            "xlabel": "Visible Energy [GeV]",
+            "ylabel": "Events"
         },
         {
             "compute": compute_ht,
-            "name": "ht",
             "bins": np.linspace(0.0, 5000.0, 51),
-            "xlabel": r"$H_T$ [GeV]",
-            "ylabel": "Events",
+            "file_name": "ht",
             "title": r"$H_T$ Distribution",
-        },
+            "xlabel": r"$H_T$ [GeV]",
+            "ylabel": "Events"
+        }
     ]
 
-    for spec in plot_specs:
-        compute_function = spec["compute"]
-        observable_name = spec["name"]
-        bins = spec["bins"]
-        xlabel = spec["xlabel"]
-        ylabel = spec["ylabel"]
-        title = spec["title"]
+    labels = list(events.keys())
 
-        values_by_collection = {
-            collection_name: compute_function(collection_events)
-            for collection_name, collection_events in collections.items()
-        }
-
-        for collection_name, values in values_by_collection.items():
-            plot_histogram(
-                values=values,
-                bins=bins,
-                output_dir=output_dir,
-                filename=f"{collection_name.lower()}_{observable_name}_{job_id}",
-                title=f"{collection_name} {title}",
-                xlabel=xlabel,
-                ylabel=ylabel,
-                yscale="log",
-            )
+    for plot in plots:
+        series_list = [plot["compute"](events[label]) for label in labels]
 
         plot_overlay_histogram(
-            series_list=[
-                values_by_collection["PFO"],
-                values_by_collection["MCParticle"],
-            ],
-            labels=["PFO", "MCParticle"],
-            bins=bins,
+            series_list=series_list,
+            labels=labels,
+            bins=plot["bins"],
             output_dir=output_dir,
-            filename=f"pfo_vs_mcparticle_{observable_name}_{job_id}",
-            title=f"PFO vs. MCParticle {title}",
-            xlabel=xlabel,
-            ylabel=ylabel,
-            yscale="log",
+            filename=f'{plot["file_name"]}_{job_id}',
+            title=plot["title"],
+            xlabel=plot["xlabel"],
+            ylabel=plot["ylabel"],
+            yscale="log"
         )

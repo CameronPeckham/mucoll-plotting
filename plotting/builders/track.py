@@ -22,4 +22,14 @@ class TrackBuilder(ObjectBuilder):
         omega = omega[idx]
         tanlambda = tanlambda[idx]
 
-        pass
+        # Avoid division by zero, note pt formula
+        pt = ak.where(omega != 0, 1.5e-3 / np.abs(omega), 0.0)
+        
+        px = pt * np.cos(phi)
+        py = pt * np.sin(phi)
+        pz = pt * tanlambda
+
+        # Massless approximation
+        E = np.sqrt(px**2 + py**2 + pz**2)
+
+        return px, py, pz, E
