@@ -40,6 +40,40 @@ def plot_histogram(
     plt.close(fig)
 
 
+def plot_overlay_histogram_counts(
+    counts_list,
+    labels,
+    bins,
+    output_dir,
+    filename,
+    title,
+    xlabel,
+    ylabel="Events",
+    yscale="linear",
+):
+    """Plot and save overlaid histograms from precomputed bin counts."""
+    pdf_dir, png_dir = _ensure_output_dirs(output_dir)
+
+    fig, ax = plt.subplots()
+
+    for counts, label in zip(counts_list, labels):
+        ax.stairs(counts, bins, label=label)
+
+    ax.set_title(title)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.set_yscale(yscale)
+    ax.legend()
+    fig.tight_layout()
+
+    pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
+    png_path = os.path.join(png_dir, f"{filename}.png")
+
+    fig.savefig(pdf_path)
+    fig.savefig(png_path, dpi=300)
+    plt.close(fig)
+
+
 def plot_overlay_histogram(
     series_list,
     labels,

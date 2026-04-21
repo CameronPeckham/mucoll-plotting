@@ -6,7 +6,7 @@ from plotting.builders.pfo import PFOBuilder
 from plotting.builders.track import TrackBuilder
 
 from plotting.observables.angles import compute_theta, compute_phi
-from plotting.plotters.histograms import plot_overlay_histogram
+from plotting.plotters.histograms import plot_overlay_histogram_counts
 
 
 def run(root_file, output_dir, job_id, theta_cut):
@@ -16,8 +16,6 @@ def run(root_file, output_dir, job_id, theta_cut):
         "Cluster": ClusterBuilder(theta_cut=theta_cut),
         "Track": TrackBuilder(theta_cut=theta_cut)
     }
-    
-    events = {label: builder.build(root_file) for label, builder in builders.items()}
 
     plots = [
         {
@@ -36,13 +34,24 @@ def run(root_file, output_dir, job_id, theta_cut):
         }
     ]
 
-    labels = list(events.keys())
+    labels = list(builders.keys())
+    counts_by_plot = {
+        plot["file_name"]: {label: np.zeros(len(plot["bins"]) - 1, dtype=np.int64) for label in labels}
+        for plot in plots
+    }
+
+    for label in labels:
+        for chunk in builders[label].iter_build(root_file):
+            for plot in plots:
+                values = plot["compute"](chunk)
+                counts, _ = np.histogram(values, bins=plot["bins"])
+                counts_by_plot[plot["file_name"]][label] += counts
 
     for plot in plots:
-        series_list = [plot["compute"](events[label]) for label in labels]
+        counts_list = [counts_by_plot[plot["file_name"]][label] for label in labels]
 
-        plot_overlay_histogram(
-            series_list=series_list,
+        plot_overlay_histogram_counts(
+            counts_list=counts_list,
             labels=labels,
             bins=plot["bins"],
             output_dir=output_dir,

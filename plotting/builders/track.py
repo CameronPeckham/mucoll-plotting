@@ -3,33 +3,42 @@ import uproot
 import awkward as ak
 import numpy as np
 
+
 class TrackBuilder(ObjectBuilder):
     """Build per-event track four-vectors from a ROOT file."""
-    
-    def _load_four_vectors(self, root_file):
-        """Load jagged arrays of track momentum components and energy."""
+
+    def _iter_four_vectors(self, root_file):
+        """Yield track four-vectors for each uproot chunk."""
         with uproot.open(root_file) as f:
             tree = f["events"]
 
-            trackstates_begin = tree["AllTracks.trackStates_begin"].array(library="ak")
-            phi = tree["_AllTracks_trackStates.phi"].array(library="ak")
-            omega = tree["_AllTracks_trackStates.omega"].array(library="ak")
-            tanlambda = tree["_AllTracks_trackStates.tanLambda"].array(library="ak")
-            
-        idx = trackstates_begin + 1 # for track states interaction point
+            for arrays in tree.iterate(
+                expressions=[
+                    "AllTracks.trackStates_begin",
+                    "_AllTracks_trackStates.phi",
+                    "_AllTracks_trackStates.omega",
+                    "_AllTracks_trackStates.tanLambda",
+                ],
+                step_size=self.step_size,
+                library="ak",
+            ):
+                trackstates_begin = arrays["AllTracks.trackStates_begin"]
+                phi = arrays["_AllTracks_trackStates.phi"]
+                omega = arrays["_AllTracks_trackStates.omega"]
+                tanlambda = arrays["_AllTracks_trackStates.tanLambda"]
 
-        phi = phi[idx]
-        omega = omega[idx]
-        tanlambda = tanlambda[idx]
+                idx = trackstates_begin + 1
 
-        # Avoid division by zero, note pt formula
-        pt = ak.where(omega != 0, 1.5e-3 / np.abs(omega), 0.0)
-        
-        px = pt * np.cos(phi)
-        py = pt * np.sin(phi)
-        pz = pt * tanlambda
+                phi = phi[idx]
+                omega = omega[idx]
+                tanlambda = tanlambda[idx]
 
-        # Massless approximation
-        E = np.sqrt(px**2 + py**2 + pz**2)
+                pt = ak.where(omega != 0, 1.5e-3 / np.abs(omega), 0.0)
 
-        return px, py, pz, E
+                px = pt * np.cos(phi)
+                py = pt * np.sin(phi)
+                pz = pt * tanlambda
+
+                E = np.sqrt(px**2 + py**2 + pz**2)
+
+                yield px, py, pz, E

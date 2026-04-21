@@ -1,23 +1,34 @@
 from .base import ObjectBuilder
 import uproot
-import awkward as ak
 import numpy as np
+
 
 class MCParticleBuilder(ObjectBuilder):
     """Build per-event final-state MCParticle four-vectors from a ROOT file."""
 
-    def _load_four_vectors(self, root_file):
-        """Load jagged arrays of final-state MCParticle momentum components and energy."""
+    def _iter_four_vectors(self, root_file):
+        """Yield final-state MCParticle four-vectors for each uproot chunk."""
         with uproot.open(root_file) as f:
             tree = f["events"]
-            
-            px = tree["MCParticles.momentum.x"].array(library="ak")
-            py = tree["MCParticles.momentum.y"].array(library="ak")
-            pz = tree["MCParticles.momentum.z"].array(library="ak")
-            m = tree["MCParticles.mass"].array(library="ak")
-            generator_status = tree["MCParticles.generatorStatus"].array(library="ak")
 
-        E = np.sqrt(px**2 + py**2 + pz**2 + m**2)
-        final_state = (generator_status == 1)
+            for arrays in tree.iterate(
+                expressions=[
+                    "MCParticles.momentum.x",
+                    "MCParticles.momentum.y",
+                    "MCParticles.momentum.z",
+                    "MCParticles.mass",
+                    "MCParticles.generatorStatus",
+                ],
+                step_size=self.step_size,
+                library="ak",
+            ):
+                px = arrays["MCParticles.momentum.x"]
+                py = arrays["MCParticles.momentum.y"]
+                pz = arrays["MCParticles.momentum.z"]
+                m = arrays["MCParticles.mass"]
+                generator_status = arrays["MCParticles.generatorStatus"]
 
-        return px[final_state], py[final_state], pz[final_state], E[final_state]
+                E = np.sqrt(px**2 + py**2 + pz**2 + m**2)
+                final_state = generator_status == 1
+
+                yield px[final_state], py[final_state], pz[final_state], E[final_state]
