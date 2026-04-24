@@ -18,6 +18,12 @@ WORKFLOW_MAP = {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True)
+    parser.add_argument(
+        "--workflow",
+        action="append",
+        dest="workflows",
+        help="Run only the named workflow. Repeat to run multiple workflows.",
+    )
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
@@ -28,7 +34,9 @@ def main():
     job_id = config["job_id"]
     theta_cut = config.get("theta_cut", None)
 
-    for workflow_name in config["workflows"]:
+    workflows = args.workflows or config["workflows"]
+
+    for workflow_name in workflows:
         if workflow_name not in WORKFLOW_MAP:
             raise ValueError(f"Unknown workflow: {workflow_name}")
 

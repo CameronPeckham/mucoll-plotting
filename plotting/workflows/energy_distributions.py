@@ -25,7 +25,7 @@ def run(root_file, output_dir, job_id, theta_cut):
     plots = [
         {
             "compute": compute_object_energy,
-            "bins": np.linspace(0.0, 500.0, 51),
+            "bins": np.linspace(0.0, 5000.0, 101),
             "file_name": "object_energy",
             "title": "Object Energy Distribution",
             "xlabel": "Energy [GeV]",
@@ -33,7 +33,7 @@ def run(root_file, output_dir, job_id, theta_cut):
         },
         {
             "compute": compute_object_pt,
-            "bins": np.linspace(0.0, 500.0, 51),
+            "bins": np.linspace(0.0, 5000.0, 101),
             "file_name": "object_pt",
             "title": "Object Transverse Momentum Distribution",
             "xlabel": r"$p_T$ [GeV]",
@@ -41,7 +41,7 @@ def run(root_file, output_dir, job_id, theta_cut):
         },
         {
             "compute": compute_visible_energy,
-            "bins": np.linspace(0.0, 5000.0, 51),
+            "bins": np.linspace(0.0, 11000.0, 111),
             "file_name": "visible_energy",
             "title": "Visible Energy Distribution",
             "xlabel": "Visible Energy [GeV]",
@@ -49,7 +49,7 @@ def run(root_file, output_dir, job_id, theta_cut):
         },
         {
             "compute": compute_ht,
-            "bins": np.linspace(0.0, 5000.0, 51),
+            "bins": np.linspace(0.0, 11000.0, 111),
             "file_name": "ht",
             "title": r"$H_T$ Distribution",
             "xlabel": r"$H_T$ [GeV]",

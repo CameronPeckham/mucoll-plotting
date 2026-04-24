@@ -8,6 +8,5 @@ job_id: WW_100k_B
 theta_cut: 40 # degrees
 
 workflows:
-  - angle_distributions
   - event_shapes
   - energy_distributions
