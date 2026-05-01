@@ -12,15 +12,15 @@ from plotting.observables.sphericity import (
     compute_c_parameter,
     compute_d_parameter,
 )
-from plotting.plotters.histograms import plot_overlay_histogram_counts
+from plotting.plotters.histograms import plot_overlay_histogram_counts_grid
 
 
-def run(root_file, output_dir, job_id, theta_cut):
+def run(root_file, output_dir, job_id, theta_cut, energy_cut):
     builders = {
-        "PFO": PFOBuilder(theta_cut=theta_cut),
-        "MCParticle": MCParticleBuilder(theta_cut=theta_cut),
-        "Cluster": ClusterBuilder(theta_cut=theta_cut),
-        "Track": TrackBuilder(theta_cut=theta_cut)
+        "PFO": PFOBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "MCParticle": MCParticleBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "Cluster": ClusterBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut)
     }
 
     plots = [
@@ -74,16 +74,20 @@ def run(root_file, output_dir, job_id, theta_cut):
                 counts, _ = np.histogram(values, bins=plot["bins"])
                 counts_by_plot[plot["file_name"]][label] += counts
 
-    for plot in plots:
-        counts_list = [counts_by_plot[plot["file_name"]][label] for label in labels]
+    plot_inputs = [
+        {
+            "counts_list": [counts_by_plot[plot["file_name"]][label] for label in labels],
+            "bins": plot["bins"],
+            "title": plot["title"],
+            "xlabel": plot["xlabel"],
+            "yscale": "log",
+        }
+        for plot in plots
+    ]
 
-        plot_overlay_histogram_counts(
-            counts_list=counts_list,
-            labels=labels,
-            bins=plot["bins"],
-            output_dir=output_dir,
-            filename=f'{plot["file_name"]}_{job_id}',
-            title=plot["title"],
-            xlabel=plot["xlabel"],
-            yscale="log"
-        )
+    plot_overlay_histogram_counts_grid(
+        plots=plot_inputs,
+        labels=labels,
+        output_dir=output_dir,
+        filename=f"event_shapes_{job_id}",
+    )

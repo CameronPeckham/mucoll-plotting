@@ -11,21 +11,21 @@ from plotting.observables.energy import (
     compute_visible_energy,
     compute_ht,
 )
-from plotting.plotters.histograms import plot_overlay_histogram_counts
+from plotting.plotters.histograms import plot_overlay_histogram_counts_grid
 
 
-def run(root_file, output_dir, job_id, theta_cut):
+def run(root_file, output_dir, job_id, theta_cut, energy_cut):
     builders = {
-        "PFO": PFOBuilder(theta_cut=theta_cut),
-        "MCParticle": MCParticleBuilder(theta_cut=theta_cut),
-        "Cluster": ClusterBuilder(theta_cut=theta_cut),
-        "Track": TrackBuilder(theta_cut=theta_cut)
+        "PFO": PFOBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "MCParticle": MCParticleBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "Cluster": ClusterBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut)
     }
 
     plots = [
         {
             "compute": compute_object_energy,
-            "bins": np.linspace(0.0, 5000.0, 101),
+            "bins": np.linspace(0.0, 11000.0, 51),
             "file_name": "object_energy",
             "title": "Object Energy Distribution",
             "xlabel": "Energy [GeV]",
@@ -33,7 +33,7 @@ def run(root_file, output_dir, job_id, theta_cut):
         },
         {
             "compute": compute_object_pt,
-            "bins": np.linspace(0.0, 5000.0, 101),
+            "bins": np.linspace(0.0, 11000.0, 51),
             "file_name": "object_pt",
             "title": "Object Transverse Momentum Distribution",
             "xlabel": r"$p_T$ [GeV]",
@@ -41,7 +41,7 @@ def run(root_file, output_dir, job_id, theta_cut):
         },
         {
             "compute": compute_visible_energy,
-            "bins": np.linspace(0.0, 11000.0, 111),
+            "bins": np.linspace(0.0, 11000.0, 51),
             "file_name": "visible_energy",
             "title": "Visible Energy Distribution",
             "xlabel": "Visible Energy [GeV]",
@@ -49,7 +49,7 @@ def run(root_file, output_dir, job_id, theta_cut):
         },
         {
             "compute": compute_ht,
-            "bins": np.linspace(0.0, 11000.0, 111),
+            "bins": np.linspace(0.0, 11000.0, 51),
             "file_name": "ht",
             "title": r"$H_T$ Distribution",
             "xlabel": r"$H_T$ [GeV]",
@@ -70,17 +70,21 @@ def run(root_file, output_dir, job_id, theta_cut):
                 counts, _ = np.histogram(values, bins=plot["bins"])
                 counts_by_plot[plot["file_name"]][label] += counts
 
-    for plot in plots:
-        counts_list = [counts_by_plot[plot["file_name"]][label] for label in labels]
+    plot_inputs = [
+        {
+            "counts_list": [counts_by_plot[plot["file_name"]][label] for label in labels],
+            "bins": plot["bins"],
+            "title": plot["title"],
+            "xlabel": plot["xlabel"],
+            "ylabel": plot["ylabel"],
+            "yscale": "log",
+        }
+        for plot in plots
+    ]
 
-        plot_overlay_histogram_counts(
-            counts_list=counts_list,
-            labels=labels,
-            bins=plot["bins"],
-            output_dir=output_dir,
-            filename=f'{plot["file_name"]}_{job_id}',
-            title=plot["title"],
-            xlabel=plot["xlabel"],
-            ylabel=plot["ylabel"],
-            yscale="log"
-        )
+    plot_overlay_histogram_counts_grid(
+        plots=plot_inputs,
+        labels=labels,
+        output_dir=output_dir,
+        filename=f"energy_distributions_{job_id}",
+    )

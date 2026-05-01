@@ -7,17 +7,19 @@ import numpy as np
 class ObjectBuilder(ABC):
     """Abstract base class for event-object builders."""
 
-    def __init__(self, theta_cut=None, step_size="100 MB"):
+    def __init__(self, theta_cut=None, energy_cut=None, step_size="100 MB"):
         """
         Parameters
         ----------
         theta_cut : float or None
-            Minimum polar angle in degrees. If None, no theta cut is
-            applied.
+            Minimum polar angle in degrees. If None, no theta cut is applied.
+        energy_cut : float or None
+            Minimum energy in GeV. If None, no energy cut is applied.
         step_size : str or int
             Chunk size passed to uproot iteration.
         """
         self.theta_cut = theta_cut
+        self.energy_cut = energy_cut
         self.step_size = step_size
 
 
@@ -46,6 +48,7 @@ class ObjectBuilder(ABC):
         for root_file in root_files:
             for px, py, pz, E in self._iter_four_vectors(root_file):
                 px, py, pz, E = self._apply_theta_cut(px, py, pz, E)
+                px, py, pz, E = self._apply_energy_cut(px, py, pz, E)
                 yield self._package_output(px, py, pz, E)
 
 
@@ -82,6 +85,16 @@ class ObjectBuilder(ABC):
         theta_min = self.theta_cut
         theta_max = 180 - self.theta_cut
         mask = (theta >= theta_min) & (theta <= theta_max)
+
+        return px[mask], py[mask], pz[mask], E[mask]
+
+
+    def _apply_energy_cut(self, px, py, pz, E):
+        """Apply energy cuts to momentum and energy arrays."""
+        if self.energy_cut is None:
+            return px, py, pz, E
+        
+        mask = (E >= self.energy_cut)
 
         return px[mask], py[mask], pz[mask], E[mask]
 
