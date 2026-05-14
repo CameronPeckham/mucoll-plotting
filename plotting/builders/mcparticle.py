@@ -18,6 +18,7 @@ class MCParticleBuilder(ObjectBuilder):
                     "MCParticles.momentum.z",
                     "MCParticles.mass",
                     "MCParticles.generatorStatus",
+                    "MCParticles.PDG"
                 ],
                 step_size=self.step_size,
                 library="ak",
@@ -27,8 +28,13 @@ class MCParticleBuilder(ObjectBuilder):
                 pz = arrays["MCParticles.momentum.z"]
                 m = arrays["MCParticles.mass"]
                 generator_status = arrays["MCParticles.generatorStatus"]
+                pdg = arrays["MCParticles.PDG"]
 
                 E = np.sqrt(px**2 + py**2 + pz**2 + m**2)
+                
                 final_state = generator_status == 1
+                abs_pdg = np.abs(pdg)
+                visible = (abs_pdg != 12) & (abs_pdg != 14) & (abs_pdg != 16)
+                mask = final_state & visible
 
-                yield px[final_state], py[final_state], pz[final_state], E[final_state]
+                yield px[mask], py[mask], pz[mask], E[mask]

@@ -77,7 +77,7 @@ def plot_overlay_histogram_counts_grid(
         ax.set_xlabel(plot["xlabel"])
         ax.set_ylabel(plot.get("ylabel", "Events"))
         ax.set_yscale(plot.get("yscale", "linear"))
-        ax.legend()
+        ax.legend(frameon=False)
 
     for ax in axes[n_plots:]:
         ax.set_visible(False)
@@ -115,7 +115,7 @@ def plot_overlay_histogram_counts(
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_yscale(yscale)
-    ax.legend()
+    ax.legend(frameon=False)
     fig.tight_layout()
 
     pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
@@ -149,7 +149,7 @@ def plot_overlay_histogram(
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_yscale(yscale)
-    ax.legend()
+    ax.legend(frameon=False)
     fig.tight_layout()
 
     pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")

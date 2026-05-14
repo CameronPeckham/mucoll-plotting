@@ -11,10 +11,10 @@ from plotting.plotters.histograms import plot_overlay_histogram_counts_grid
 
 def run(root_file, output_dir, job_id, theta_cut, energy_cut):
     builders = {
-        "PFO": PFOBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
-        "MCParticle": MCParticleBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "MC particle": MCParticleBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
         "Cluster": ClusterBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
-        "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut)
+        "PFO": PFOBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
     }
 
     plots = [
@@ -22,14 +22,14 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut):
             "compute": compute_theta,
             "bins": np.linspace(0.0, 180.0, 51),
             "file_name": "theta",
-            "title": "Polar Angle Distribution",
+            "title": "Polar Angle",
             "xlabel": r"$\theta$ [deg]"
         },
         {
             "compute": compute_phi,
             "bins": np.linspace(-180.0, 180.0, 51),
             "file_name": "phi",
-            "title": "Azimuthal Angle Distribution",
+            "title": "Azimuthal Angle",
             "xlabel": r"$\phi$ [deg]"
         }
     ]
