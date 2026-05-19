@@ -15,4 +15,4 @@ workflows:
   # - event_shapes
   - energy_distributions
   # - angle_distributions
-  # - track_parameter_correlations
+  - track_parameter_correlations
