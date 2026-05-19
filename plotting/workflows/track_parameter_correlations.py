@@ -9,7 +9,7 @@ def _flatten(values):
     return ak.to_numpy(ak.flatten(values))
 
 
-def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None):
+def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None, config=None):
     builder = TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut, max_pt=max_track_pt)
 
     omega_bins = np.logspace(-7, np.log10(0.005), 51)

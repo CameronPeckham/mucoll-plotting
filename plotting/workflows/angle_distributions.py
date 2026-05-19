@@ -9,7 +9,7 @@ from plotting.observables.angles import compute_theta, compute_phi
 from plotting.plotters.histograms import plot_overlay_histogram_counts_grid
 
 
-def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None):
+def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None, config=None):
     builders = {
         "MC particle": MCParticleBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
         "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut, max_pt=max_track_pt),

@@ -5,6 +5,7 @@ from plotting.workflows import (
     angle_distributions,
     event_shapes,
     energy_distributions,
+    summary_readme,
     track_parameter_correlations,
 )
 
@@ -13,6 +14,7 @@ WORKFLOW_MAP = {
     "angle_distributions": angle_distributions.run,
     "event_shapes": event_shapes.run,
     "energy_distributions": energy_distributions.run,
+    "summary_readme": summary_readme.run,
     "track_parameter_correlations": track_parameter_correlations.run,
 }
 
@@ -51,6 +53,7 @@ def main():
             theta_cut,
             energy_cut,
             max_track_pt,
+            config,
         )
 
 
