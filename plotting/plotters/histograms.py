@@ -3,12 +3,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-def _ensure_output_dirs(output_dir):
-    pdf_dir = os.path.join(output_dir, "pdf")
-    png_dir = os.path.join(output_dir, "png")
-    os.makedirs(pdf_dir, exist_ok=True)
-    os.makedirs(png_dir, exist_ok=True)
-    return pdf_dir, png_dir
+def _ensure_output_dir(output_dir):
+    os.makedirs(output_dir, exist_ok=True)
+    return output_dir
 
 
 def _subplot_grid(n_plots):
@@ -31,8 +28,8 @@ def plot_histogram(
     ylabel="Events",
     yscale="linear",
 ):
-    """Plot and save a single histogram as both PDF and PNG."""
-    pdf_dir, png_dir = _ensure_output_dirs(output_dir)
+    """Plot and save a single histogram as PNG."""
+    output_dir = _ensure_output_dir(output_dir)
 
     fig, ax = plt.subplots()
     ax.hist(values, bins=bins, histtype="step")
@@ -42,10 +39,8 @@ def plot_histogram(
     ax.set_yscale(yscale)
     fig.tight_layout()
 
-    pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
-    png_path = os.path.join(png_dir, f"{filename}.png")
+    png_path = os.path.join(output_dir, f"{filename}.png")
 
-    fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=300)
     plt.close(fig)
 
@@ -57,7 +52,7 @@ def plot_overlay_histogram_counts_grid(
     filename,
 ):
     """Plot and save a grid of overlaid histograms from precomputed bin counts."""
-    pdf_dir, png_dir = _ensure_output_dirs(output_dir)
+    output_dir = _ensure_output_dir(output_dir)
     n_plots = len(plots)
     n_rows, n_cols = _subplot_grid(n_plots)
 
@@ -84,10 +79,8 @@ def plot_overlay_histogram_counts_grid(
 
     fig.tight_layout()
 
-    pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
-    png_path = os.path.join(png_dir, f"{filename}.png")
+    png_path = os.path.join(output_dir, f"{filename}.png")
 
-    fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=300)
     plt.close(fig)
 
@@ -104,7 +97,7 @@ def plot_overlay_histogram_counts(
     yscale="linear",
 ):
     """Plot and save overlaid histograms from precomputed bin counts."""
-    pdf_dir, png_dir = _ensure_output_dirs(output_dir)
+    output_dir = _ensure_output_dir(output_dir)
 
     fig, ax = plt.subplots()
 
@@ -118,10 +111,8 @@ def plot_overlay_histogram_counts(
     ax.legend(frameon=False)
     fig.tight_layout()
 
-    pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
-    png_path = os.path.join(png_dir, f"{filename}.png")
+    png_path = os.path.join(output_dir, f"{filename}.png")
 
-    fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=300)
     plt.close(fig)
 
@@ -137,8 +128,8 @@ def plot_overlay_histogram(
     ylabel="Events",
     yscale="linear",
 ):
-    """Plot and save overlaid histograms as both PDF and PNG."""
-    pdf_dir, png_dir = _ensure_output_dirs(output_dir)
+    """Plot and save overlaid histograms as PNG."""
+    output_dir = _ensure_output_dir(output_dir)
 
     fig, ax = plt.subplots()
 
@@ -152,9 +143,7 @@ def plot_overlay_histogram(
     ax.legend(frameon=False)
     fig.tight_layout()
 
-    pdf_path = os.path.join(pdf_dir, f"{filename}.pdf")
-    png_path = os.path.join(png_dir, f"{filename}.png")
+    png_path = os.path.join(output_dir, f"{filename}.png")
 
-    fig.savefig(pdf_path)
     fig.savefig(png_path, dpi=300)
     plt.close(fig)
