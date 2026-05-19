@@ -11,7 +11,7 @@ energy_cut: 1 # GeV
 max_track_pt: 10000 # GeV
 
 workflows:
-  - summary_readme
+  # - summary_readme
   # - event_shapes
   # - energy_distributions
   # - angle_distributions
