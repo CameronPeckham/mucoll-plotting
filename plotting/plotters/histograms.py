@@ -1,5 +1,6 @@
 import os
 import matplotlib.pyplot as plt
+from matplotlib.colors import LogNorm
 import numpy as np
 
 
@@ -141,6 +142,49 @@ def plot_overlay_histogram(
     ax.set_ylabel(ylabel)
     ax.set_yscale(yscale)
     ax.legend(frameon=False)
+    fig.tight_layout()
+
+    png_path = os.path.join(output_dir, f"{filename}.png")
+
+    fig.savefig(png_path, dpi=300)
+    plt.close(fig)
+
+
+def plot_2d_histogram_counts_grid(
+    plots,
+    output_dir,
+    filename,
+):
+    """Plot and save a grid of 2D histograms from precomputed bin counts."""
+    output_dir = _ensure_output_dir(output_dir)
+    n_plots = len(plots)
+    n_rows, n_cols = _subplot_grid(n_plots)
+
+    fig, axes = plt.subplots(
+        n_rows,
+        n_cols,
+        figsize=(5.6 * n_cols, 4.4 * n_rows),
+        squeeze=False,
+    )
+    axes = axes.ravel()
+
+    for ax, plot in zip(axes, plots):
+        counts = plot["counts"]
+        xbins = plot["xbins"]
+        ybins = plot["ybins"]
+        norm = LogNorm() if plot.get("zscale", "linear") == "log" and np.any(counts > 0) else None
+        values = np.ma.masked_where(counts <= 0, counts) if norm is not None else counts
+
+        mesh = ax.pcolormesh(xbins, ybins, values.T, shading="auto", norm=norm)
+        fig.colorbar(mesh, ax=ax, label=plot.get("zlabel", "Tracks"))
+
+        ax.set_title(plot.get("title", ""))
+        ax.set_xlabel(plot["xlabel"])
+        ax.set_ylabel(plot["ylabel"])
+
+    for ax in axes[n_plots:]:
+        ax.set_visible(False)
+
     fig.tight_layout()
 
     png_path = os.path.join(output_dir, f"{filename}.png")

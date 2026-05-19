@@ -4,14 +4,16 @@ import yaml
 from plotting.workflows import (
     angle_distributions,
     event_shapes,
-    energy_distributions
+    energy_distributions,
+    track_parameter_correlations,
 )
 
 
 WORKFLOW_MAP = {
     "angle_distributions": angle_distributions.run,
     "event_shapes": event_shapes.run,
-    "energy_distributions": energy_distributions.run
+    "energy_distributions": energy_distributions.run,
+    "track_parameter_correlations": track_parameter_correlations.run,
 }
 
 

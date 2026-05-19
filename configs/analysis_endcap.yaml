@@ -1,14 +1,15 @@
 # input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco/reco_output_0.edm4hep.root
-# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_500/endcap
+# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_500/barrel-endcap
 
-input_file: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_100k/reco
-output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_100k/endcap
+input_file: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_10k/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_10k/barrel-endcap
 
-job_id: WW_100k_E
+job_id: WW_10k_E
 theta_cut: 20 # degrees
 energy_cut: 1 # GeV
 
 workflows:
-  - event_shapes
-  - energy_distributions
-  - angle_distributions
+  # - event_shapes
+  # - energy_distributions
+  # - angle_distributions
+  - track_parameter_correlations
