@@ -36,6 +36,7 @@ def main():
     job_id = config["job_id"]
     theta_cut = config.get("theta_cut", None)
     energy_cut = config.get("energy_cut", None)
+    max_track_pt = config.get("max_track_pt", None)
 
     workflows = args.workflows or config["workflows"]
 
@@ -43,7 +44,14 @@ def main():
         if workflow_name not in WORKFLOW_MAP:
             raise ValueError(f"Unknown workflow: {workflow_name}")
 
-        WORKFLOW_MAP[workflow_name](root_file, output_dir, job_id, theta_cut, energy_cut)
+        WORKFLOW_MAP[workflow_name](
+            root_file,
+            output_dir,
+            job_id,
+            theta_cut,
+            energy_cut,
+            max_track_pt,
+        )
 
 
 if __name__ == "__main__":

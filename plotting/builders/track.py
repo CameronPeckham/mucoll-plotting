@@ -7,9 +7,22 @@ import numpy as np
 class TrackBuilder(ObjectBuilder):
     """Build per-event track four-vectors from a ROOT file."""
 
+    def __init__(self, theta_cut=None, energy_cut=None, max_pt=None, step_size="100 MB"):
+        super().__init__(theta_cut=theta_cut, energy_cut=energy_cut, step_size=step_size)
+        if max_pt is not None and max_pt <= 0:
+            raise ValueError("max_pt must be positive")
+
+        self.max_pt = max_pt
+        self.min_abs_omega = None if max_pt is None else 1.5e-3 / max_pt
+
+
     def _iter_four_vectors(self, root_file):
         """Yield track four-vectors for each uproot chunk."""
-        for _, px, py, pz, E, _ in self._iter_track_parameters(root_file):
+        for omega, px, py, pz, E, _ in self._iter_track_parameters(root_file):
+            if self.min_abs_omega is not None:
+                mask = np.abs(omega) >= self.min_abs_omega
+                px, py, pz, E = px[mask], py[mask], pz[mask], E[mask]
+
             yield px, py, pz, E
 
 
@@ -29,6 +42,9 @@ class TrackBuilder(ObjectBuilder):
 
                 if self.energy_cut is not None:
                     mask = mask & (E >= self.energy_cut)
+
+                if self.min_abs_omega is not None:
+                    mask = mask & (np.abs(omega) >= self.min_abs_omega)
 
                 yield {"omega": omega[mask], "E": E[mask], "pt": pt[mask]}
 
@@ -68,4 +84,3 @@ class TrackBuilder(ObjectBuilder):
                 E = np.sqrt(px**2 + py**2 + pz**2)
 
                 yield omega, px, py, pz, E, pt
-

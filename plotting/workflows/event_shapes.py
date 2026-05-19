@@ -15,10 +15,10 @@ from plotting.observables.sphericity import (
 from plotting.plotters.histograms import plot_overlay_histogram_counts_grid
 
 
-def run(root_file, output_dir, job_id, theta_cut, energy_cut):
+def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None):
     builders = {
         "MC particle": MCParticleBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
-        "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
+        "Track": TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut, max_pt=max_track_pt),
         "Cluster": ClusterBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
         "PFO": PFOBuilder(theta_cut=theta_cut, energy_cut=energy_cut),
     }
