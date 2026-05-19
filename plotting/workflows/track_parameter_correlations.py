@@ -12,7 +12,7 @@ def _flatten(values):
 def run(root_file, output_dir, job_id, theta_cut, energy_cut):
     builder = TrackBuilder(theta_cut=theta_cut, energy_cut=energy_cut)
 
-    omega_bins = np.linspace(0.0, 0.005, 51)
+    omega_bins = np.logspace(-7, np.log10(0.005), 51)
     momentum_bins = np.linspace(0.0, 11000.0, 51)
 
     plots = [
@@ -61,6 +61,7 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut):
             "title": plot["title"],
             "xlabel": r"$|\omega|$ [mm$^{-1}$]",
             "ylabel": plot["ylabel"],
+            "xscale": "log",
             "zlabel": "Tracks",
             "zscale": "log",
         }

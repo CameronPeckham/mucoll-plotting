@@ -181,6 +181,8 @@ def plot_2d_histogram_counts_grid(
         ax.set_title(plot.get("title", ""))
         ax.set_xlabel(plot["xlabel"])
         ax.set_ylabel(plot["ylabel"])
+        ax.set_xscale(plot.get("xscale", "linear"))
+        ax.set_yscale(plot.get("yscale", "linear"))
 
     for ax in axes[n_plots:]:
         ax.set_visible(False)
