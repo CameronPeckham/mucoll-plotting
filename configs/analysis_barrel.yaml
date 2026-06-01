@@ -12,7 +12,7 @@ max_track_pt: 5000 # GeV
 
 workflows:
   - summary_readme
-  # - event_shapes
+  - event_shapes
   - energy_distributions
-  # - angle_distributions
+  - angle_distributions
   - track_parameter_correlations

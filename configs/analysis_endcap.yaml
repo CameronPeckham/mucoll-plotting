@@ -8,11 +8,11 @@ job_id: WW_10k_E
 process: WW
 theta_cut: 20 # degrees
 energy_cut: 1 # GeV
-max_track_pt: 10000 # GeV
+max_track_pt: 5000 # GeV
 
 workflows:
   # - summary_readme
-  # - event_shapes
-  # - energy_distributions
-  # - angle_distributions
+  - event_shapes
+  - energy_distributions
+  - angle_distributions
   - track_parameter_correlations
