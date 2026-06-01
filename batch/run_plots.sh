@@ -8,5 +8,5 @@
 
 cd /users/ccpeckha/work/bib/mucoll-plotting || exit 1
 
-# /users/ccpeckha/work/bib/mucoll-plotting/.venv/bin/python run_plots.py --config configs/analysis_endcap.yaml
+# /users/ccpeckha/work/bib/mucoll-plotting/.venv/bin/python run_plots.py --config configs/analysis_barrel-endcap.yaml
 /users/ccpeckha/work/bib/mucoll-plotting/.venv/bin/python run_plots.py --config configs/analysis_barrel.yaml
