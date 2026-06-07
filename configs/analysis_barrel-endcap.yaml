@@ -6,13 +6,23 @@ output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_100k/barrel-endcap
 
 job_id: WW_100k_E
 process: WW
+
 theta_cut: 20 # degrees
 energy_cut: 1 # GeV
 max_track_pt: 5000 # GeV
 
+step_size: "100 MB"
+
+cache:
+  enabled: true
+  directory: .cache
+  refresh: false
+
 workflows:
   - summary_readme
+  - multiplicity
   - event_shapes
+  - event_shape_energy_correlations
   - energy_distributions
   - angle_distributions
   - track_parameter_correlations

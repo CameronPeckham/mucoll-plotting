@@ -20,7 +20,7 @@ SBATCH_DEFAULTS = {
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Submit one Slurm job per workflow for all configs."
+        description="Submit one Slurm job per analysis config."
     )
     parser.add_argument(
         "--dry-run",
@@ -30,7 +30,7 @@ def parse_args():
     return parser.parse_args()
 
 
-def load_workflows(config_path):
+def load_job_id(config_path):
     with config_path.open("r", encoding="utf-8") as handle:
         config = yaml.safe_load(handle)
 
@@ -38,20 +38,18 @@ def load_workflows(config_path):
     if not workflows:
         raise ValueError(f"No workflows found in config: {config_path}")
 
-    job_id = config.get("job_id", config_path.stem)
-    return job_id, workflows
+    return config.get("job_id", config_path.stem)
 
 
-def build_sbatch_command(config_path, workflow, job_id):
+def build_sbatch_command(config_path, job_id):
     config_arg = f"configs/{config_path.name}"
-    job_name = f"plots_{job_id}_{workflow}"
+    job_name = f"plots_{job_id}"
     command = " && ".join(
         [
             f"cd {shlex.quote(str(REPO_DIR))}",
             (
                 f"{shlex.quote(str(PYTHON))} run_plots.py"
                 f" --config {shlex.quote(config_arg)}"
-                f" --workflow {shlex.quote(workflow)}"
             ),
         ]
     )
@@ -78,25 +76,23 @@ def main():
         raise ValueError(f"No config files found in {CONFIG_DIR}")
 
     for config_path in config_paths:
-        job_id, workflows = load_workflows(config_path)
+        job_id = load_job_id(config_path)
+        sbatch_command = build_sbatch_command(config_path, job_id)
 
-        for workflow in workflows:
-            sbatch_command = build_sbatch_command(config_path, workflow, job_id)
+        if args.dry_run:
+            print(shlex.join(sbatch_command))
+        else:
+            result = subprocess.run(
+                sbatch_command,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            print(result.stdout.strip())
 
-            if args.dry_run:
-                print(shlex.join(sbatch_command))
-            else:
-                result = subprocess.run(
-                    sbatch_command,
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                )
-                print(result.stdout.strip())
+        submitted += 1
 
-            submitted += 1
-
-    print(f"Submitted {submitted} workflow job(s).")
+    print(f"Submitted {submitted} config job(s).")
 
 
 if __name__ == "__main__":

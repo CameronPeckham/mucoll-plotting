@@ -1,18 +1,4 @@
-import awkward as ak
 import numpy as np
-
-
-def _event_momenta(events):
-    """Yield one (N, 3) NumPy array of momenta per event."""
-    px_all = events["px"]
-    py_all = events["py"]
-    pz_all = events["pz"]
-
-    for px_evt, py_evt, pz_evt in zip(px_all, py_all, pz_all):
-        px = ak.to_numpy(px_evt)
-        py = ak.to_numpy(py_evt)
-        pz = ak.to_numpy(pz_evt)
-        yield np.column_stack((px, py, pz))
 
 
 def _unit_vector(vec):
@@ -128,15 +114,3 @@ def compute_thrust_and_axis(momenta):
     axis = _unit_vector(best_axis)
     thrust = np.sum(np.abs(p @ axis)) / momentum_sum
     return thrust, axis
-
-
-def compute_one_minus_thrust(events):
-    """Return a 1D NumPy array of event-by-event values of 1 - T."""
-    values = []
-
-    for momenta in _event_momenta(events):
-        thrust, _ = compute_thrust_and_axis(momenta)
-        if np.isfinite(thrust):
-            values.append(1.0 - thrust)
-
-    return np.asarray(values)

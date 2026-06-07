@@ -1,18 +1,4 @@
-import awkward as ak
 import numpy as np
-
-
-def _event_momenta(events):
-    """Yield one (N, 3) NumPy array of momenta per event."""
-    px_all = events["px"]
-    py_all = events["py"]
-    pz_all = events["pz"]
-
-    for px_evt, py_evt, pz_evt in zip(px_all, py_all, pz_all):
-        px = ak.to_numpy(px_evt)
-        py = ak.to_numpy(py_evt)
-        pz = ak.to_numpy(pz_evt)
-        yield np.column_stack((px, py, pz))
 
 
 def _filter_nonzero(momenta):
@@ -51,57 +37,16 @@ def compute_sphericity_eigenvalues_xyz(momenta):
     return np.sort(eigvals)[::-1]
 
 
-def compute_sphericity(events):
-    """Return a 1D NumPy array of event-by-event sphericity values."""
-    values = []
+def compute_tensor_event_shapes(momenta):
+    """Compute S, A, C, and D for one event."""
+    eigenvalues = compute_sphericity_eigenvalues_xyz(momenta)
+    if eigenvalues is None:
+        return None
 
-    for momenta in _event_momenta(events):
-        eig = compute_sphericity_eigenvalues_xyz(momenta)
-        if eig is None:
-            continue
-        values.append(1.5 * (eig[1] + eig[2]))
-
-    return np.asarray(values)
-
-
-def compute_aplanarity(events):
-    """Return a 1D NumPy array of event-by-event aplanarity values."""
-    values = []
-
-    for momenta in _event_momenta(events):
-        eig = compute_sphericity_eigenvalues_xyz(momenta)
-        if eig is None:
-            continue
-        values.append(1.5 * eig[2])
-
-    return np.asarray(values)
-
-
-def compute_c_parameter(events):
-    """Return a 1D NumPy array of event-by-event C-parameter values."""
-    values = []
-
-    for momenta in _event_momenta(events):
-        eig = compute_sphericity_eigenvalues_xyz(momenta)
-        if eig is None:
-            continue
-
-        l1, l2, l3 = eig
-        values.append(3.0 * (l1 * l2 + l1 * l3 + l2 * l3))
-
-    return np.asarray(values)
-
-
-def compute_d_parameter(events):
-    """Return a 1D NumPy array of event-by-event D-parameter values."""
-    values = []
-
-    for momenta in _event_momenta(events):
-        eig = compute_sphericity_eigenvalues_xyz(momenta)
-        if eig is None:
-            continue
-
-        l1, l2, l3 = eig
-        values.append(27.0 * l1 * l2 * l3)
-
-    return np.asarray(values)
+    l1, l2, l3 = eigenvalues
+    return {
+        "sphericity": 1.5 * (l2 + l3),
+        "aplanarity": 1.5 * l3,
+        "c_parameter": 3.0 * (l1 * l2 + l1 * l3 + l2 * l3),
+        "d_parameter": 27.0 * l1 * l2 * l3,
+    }

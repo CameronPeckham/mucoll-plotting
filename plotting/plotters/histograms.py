@@ -173,9 +173,20 @@ def plot_2d_histogram_counts_grid(
         xbins = plot["xbins"]
         ybins = plot["ybins"]
         norm = LogNorm() if plot.get("zscale", "linear") == "log" and np.any(counts > 0) else None
-        values = np.ma.masked_where(counts <= 0, counts) if norm is not None else counts
 
-        mesh = ax.pcolormesh(xbins, ybins, values.T, shading="auto", norm=norm)
+        xcenters = 0.5 * (xbins[:-1] + xbins[1:])
+        ycenters = 0.5 * (ybins[:-1] + ybins[1:])
+        xvalues, yvalues = np.meshgrid(xcenters, ycenters, indexing="ij")
+
+        plt.sca(ax)
+        _, _, _, mesh = plt.hist2d(
+            xvalues.ravel(),
+            yvalues.ravel(),
+            bins=(xbins, ybins),
+            weights=counts.ravel(),
+            norm=norm,
+            cmin=1 if norm is not None else None,
+        )
         fig.colorbar(mesh, ax=ax, label=plot.get("zlabel", "Tracks"))
 
         ax.set_title(plot.get("title", ""))
