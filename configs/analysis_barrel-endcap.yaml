@@ -10,6 +10,7 @@ process: WW
 theta_cut: 20 # degrees
 energy_cut: 1 # GeV
 max_track_pt: 5000 # GeV
+max_track_energy: 5000 # GeV
 
 step_size: "100 MB"
 

@@ -9,23 +9,23 @@ from plotting.workflows.reduced_histograms import cached_reduction
 
 PLOTS = {
     "one_minus_thrust": {
-        "title": "One Minus Thrust vs Visible Energy",
+        "title": "Visible Energy vs One Minus Thrust",
         "xlabel": r"$1 - T$",
     },
     "sphericity": {
-        "title": "Sphericity vs Visible Energy",
+        "title": "Visible Energy vs Sphericity",
         "xlabel": r"$S$",
     },
     "aplanarity": {
-        "title": "Aplanarity vs Visible Energy",
+        "title": "Visible Energy vs Aplanarity",
         "xlabel": r"$A$",
     },
     "c_parameter": {
-        "title": "C-Parameter vs Visible Energy",
+        "title": "Visible Energy vs C-Parameter",
         "xlabel": r"$C$",
     },
     "d_parameter": {
-        "title": "D-Parameter vs Visible Energy",
+        "title": "Visible Energy vs D-Parameter",
         "xlabel": r"$D$",
     },
 }

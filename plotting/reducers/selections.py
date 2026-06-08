@@ -7,6 +7,7 @@ def kinematic_mask(
     theta_cut=None,
     energy_cut=None,
     max_track_pt=None,
+    max_track_energy=None,
 ):
     mask = ak.ones_like(chunk["energy"], dtype=bool)
 
@@ -22,6 +23,9 @@ def kinematic_mask(
 
     if max_track_pt is not None and "omega" in chunk:
         mask = mask & (chunk["pt"] <= max_track_pt)
+
+    if max_track_energy is not None and "omega" in chunk:
+        mask = mask & (chunk["energy"] <= max_track_energy)
 
     mask = (
         mask

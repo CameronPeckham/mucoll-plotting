@@ -8,8 +8,8 @@ from plotting.reducers.histograms import histogram_events
 from plotting.reducers.selections import kinematic_mask
 
 
-MULTIPLICITY_BINS = np.arange(-0.5, 500.5, 1.0)
-CACHE_VERSION = 1
+MULTIPLICITY_BINS = np.linspace(0.0, 200.0, 51)
+CACHE_VERSION = 2
 
 
 def _count_events(root_files):
@@ -27,6 +27,7 @@ def reduce_multiplicity(
     theta_cut=None,
     energy_cut=None,
     max_track_pt=None,
+    max_track_energy=None,
     step_size="100 MB",
 ):
     root_files = resolve_root_files(input_path)
@@ -54,6 +55,7 @@ def reduce_multiplicity(
                 theta_cut=theta_cut,
                 energy_cut=energy_cut,
                 max_track_pt=max_track_pt,
+                max_track_energy=max_track_energy,
             )
             multiplicity = ak.num(chunk["energy"][mask], axis=1)
             counts += histogram_events(multiplicity, MULTIPLICITY_BINS)

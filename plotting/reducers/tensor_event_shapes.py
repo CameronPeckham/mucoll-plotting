@@ -19,6 +19,7 @@ def reduce_tensor_event_shapes(
     theta_cut=None,
     energy_cut=None,
     max_track_pt=None,
+    max_track_energy=None,
     step_size="100 MB",
 ):
     result = {
@@ -41,6 +42,7 @@ def reduce_tensor_event_shapes(
                 theta_cut=theta_cut,
                 energy_cut=energy_cut,
                 max_track_pt=max_track_pt,
+                max_track_energy=max_track_energy,
             )
             values = {name: [] for name in SHAPE_BINS}
 

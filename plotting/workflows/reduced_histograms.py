@@ -1,11 +1,18 @@
 from plotting.cache import load_or_reduce
 
 
-def reduction_parameters(theta_cut, energy_cut, max_track_pt, step_size):
+def reduction_parameters(
+    theta_cut,
+    energy_cut,
+    max_track_pt,
+    max_track_energy,
+    step_size,
+):
     return {
         "theta_cut": theta_cut,
         "energy_cut": energy_cut,
         "max_track_pt": max_track_pt,
+        "max_track_energy": max_track_energy,
         "step_size": step_size,
     }
 
@@ -23,10 +30,12 @@ def cached_reduction(
     config,
 ):
     step_size = (config or {}).get("step_size", "100 MB")
+    max_track_energy = (config or {}).get("max_track_energy")
     parameters = reduction_parameters(
         theta_cut,
         energy_cut,
         max_track_pt,
+        max_track_energy,
         step_size,
     )
 
@@ -42,6 +51,7 @@ def cached_reduction(
             theta_cut=theta_cut,
             energy_cut=energy_cut,
             max_track_pt=max_track_pt,
+            max_track_energy=max_track_energy,
             step_size=step_size,
         ),
     )
