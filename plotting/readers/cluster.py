@@ -35,9 +35,10 @@ def iter_cluster_kinematics(path, step_size="100 MB"):
 
                 # Assuming massless clusters: |p| = E
                 valid_r = r > 0
-                px = ak.where(valid_r, energy * x / r, 0.0)
-                py = ak.where(valid_r, energy * y / r, 0.0)
-                pz = ak.where(valid_r, energy * z / r, 0.0)
+                safe_r = ak.where(valid_r, r, 1.0)
+                px = ak.where(valid_r, energy * x / safe_r, 0.0)
+                py = ak.where(valid_r, energy * y / safe_r, 0.0)
+                pz = ak.where(valid_r, energy * z / safe_r, 0.0)
                 
                 pt = np.sqrt(px**2 + py**2)
 

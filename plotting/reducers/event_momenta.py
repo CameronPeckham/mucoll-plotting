@@ -4,6 +4,11 @@ import numpy as np
 
 def iter_event_momenta(chunk, mask):
     """Yield one (N, 3) momentum array per event after object selection."""
+    missing = {"px", "py", "pz"} - chunk.keys()
+    if missing:
+        fields = ", ".join(sorted(missing))
+        raise ValueError(f"Kinematic reader chunk is missing momentum fields: {fields}")
+
     px = chunk["px"][mask]
     py = chunk["py"][mask]
     pz = chunk["pz"][mask]

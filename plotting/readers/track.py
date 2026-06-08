@@ -30,7 +30,7 @@ def iter_track_kinematics(path, step_size="100 MB"):
                 si_trackstates_begin = arrays["AllTracks.trackStates_begin"][si_index]
 
                 si_state_index = si_trackstates_begin + 1
-                phi = arrays["_AllTracks_trackStates.phi"][si_state_index]
+                phi_radians = arrays["_AllTracks_trackStates.phi"][si_state_index]
                 omega = arrays["_AllTracks_trackStates.omega"][si_state_index]
                 tan_lambda = arrays["_AllTracks_trackStates.tanLambda"][si_state_index]
 
@@ -39,12 +39,18 @@ def iter_track_kinematics(path, step_size="100 MB"):
                 pt = ak.where(abs_omega > 0, PT_CONVERSION / abs_omega, np.inf)
 
                 theta = np.degrees(np.arctan2(ak.ones_like(tan_lambda), tan_lambda))
-                phi = np.degrees(phi)
+                phi = np.degrees(phi_radians)
 
-                # Current TrackBuilder assumes massless tracks
+                # Tracks are treated as massless.
+                px = pt * np.cos(phi_radians)
+                py = pt * np.sin(phi_radians)
+                pz = pt * tan_lambda
                 energy = pt * np.sqrt(1.0 + tan_lambda**2)
 
                 yield {
+                    "px": px,
+                    "py": py,
+                    "pz": pz,
                     "theta": theta,
                     "phi": phi,
                     "energy": energy,
