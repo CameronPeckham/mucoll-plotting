@@ -2,7 +2,7 @@ import awkward as ak
 import numpy as np
 
 
-def iter_event_momenta(chunk, mask):
+def iter_event_momenta(chunk, mask, event_mask=None):
     """Yield one (N, 3) momentum array per event after object selection."""
     missing = {"px", "py", "pz"} - chunk.keys()
     if missing:
@@ -12,6 +12,11 @@ def iter_event_momenta(chunk, mask):
     px = chunk["px"][mask]
     py = chunk["py"][mask]
     pz = chunk["pz"][mask]
+
+    if event_mask is not None:
+        px = px[event_mask]
+        py = py[event_mask]
+        pz = pz[event_mask]
 
     for px_event, py_event, pz_event in zip(px, py, pz):
         yield np.column_stack(

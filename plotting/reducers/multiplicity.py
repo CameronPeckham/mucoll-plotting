@@ -5,7 +5,7 @@ import uproot
 from plotting.readers import KINEMATIC_READERS
 from plotting.readers.base import resolve_root_files
 from plotting.reducers.histograms import histogram_events
-from plotting.reducers.selections import kinematic_mask
+from plotting.reducers.selections import kinematic_mask, visible_energy_mask
 
 
 MULTIPLICITY_BINS = np.linspace(0.0, 200.0, 51)
@@ -28,6 +28,7 @@ def reduce_multiplicity(
     energy_cut=None,
     max_track_pt=None,
     max_track_energy=None,
+    min_visible_energy=None,
     step_size="100 MB",
 ):
     root_files = resolve_root_files(input_path)
@@ -57,7 +58,15 @@ def reduce_multiplicity(
                 max_track_pt=max_track_pt,
                 max_track_energy=max_track_energy,
             )
-            multiplicity = ak.num(chunk["energy"][mask], axis=1)
+            event_mask = visible_energy_mask(
+                chunk,
+                mask,
+                min_visible_energy=min_visible_energy,
+            )
+            multiplicity = ak.num(
+                chunk["energy"][mask][event_mask],
+                axis=1,
+            )
             counts += histogram_events(multiplicity, MULTIPLICITY_BINS)
             total_events += len(multiplicity)
             total_objects += int(ak.sum(multiplicity))

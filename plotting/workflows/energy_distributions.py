@@ -4,7 +4,7 @@ from plotting.reducers.energy_distributions import reduce_energy_distributions
 from plotting.workflows.reduced_histograms import cached_reduction
 
 
-REDUCER_VERSION = 1
+REDUCER_VERSION = 3
 
 PLOTS = {
     "object_energy": {
@@ -31,6 +31,10 @@ PLOTS = {
 
 
 def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None, config=None):
+    zero_suppress_visible_energy = (config or {}).get(
+        "zero_suppress_visible_energy",
+        False,
+    )
     result = cached_reduction(
         cache_name="energy_distributions",
         reducer=reduce_energy_distributions,
@@ -41,6 +45,12 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
         energy_cut=energy_cut,
         max_track_pt=max_track_pt,
         config=config,
+        extra_parameters={
+            "zero_suppress_visible_energy": zero_suppress_visible_energy,
+        },
+        extra_reducer_kwargs={
+            "zero_suppress_visible_energy": zero_suppress_visible_energy,
+        },
     )
     labels = list(KINEMATIC_READERS)
 
@@ -65,3 +75,9 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
         output_dir=output_dir,
         filename=f"energy_distributions_{job_id}",
     )
+
+    if zero_suppress_visible_energy:
+        print("Suppressed zero-valued visible-energy entries:")
+        for label in labels:
+            count = result["visible_energy"]["suppressed"][label]
+            print(f"  {label}: {count}")

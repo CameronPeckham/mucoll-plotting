@@ -9,8 +9,10 @@ process: WW
 
 theta_cut: 20 # degrees
 energy_cut: 1 # GeV
-max_track_pt: 5000 # GeV
-max_track_energy: 5000 # GeV
+min_visible_energy: null # GeV
+max_track_pt: null # GeV
+max_track_energy: null # GeV
+zero_suppress_visible_energy: true
 
 step_size: "100 MB"
 
@@ -24,6 +26,8 @@ workflows:
   - multiplicity
   - event_shapes
   - event_shape_energy_correlations
+  - event_shape_low_energy_correlations
   - energy_distributions
+  - low_energy_distributions
   - angle_distributions
   - track_parameter_correlations

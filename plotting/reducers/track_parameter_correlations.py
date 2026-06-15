@@ -2,7 +2,7 @@ import awkward as ak
 import numpy as np
 
 from plotting.readers.track import iter_track_kinematics
-from plotting.reducers.selections import kinematic_mask
+from plotting.reducers.selections import kinematic_mask, visible_energy_mask
 
 
 OMEGA_BINS = np.logspace(-7, np.log10(0.005), 51)
@@ -19,6 +19,7 @@ def reduce_track_parameter_correlations(
     energy_cut=None,
     max_track_pt=None,
     max_track_energy=None,
+    min_visible_energy=None,
     step_size="100 MB",
 ):
     result = {
@@ -41,13 +42,20 @@ def reduce_track_parameter_correlations(
             max_track_pt=max_track_pt,
             max_track_energy=max_track_energy,
         )
-        omega = np.abs(_flatten(chunk["omega"][selection]))
+        event_mask = visible_energy_mask(
+            chunk,
+            selection,
+            min_visible_energy=min_visible_energy,
+        )
+        omega = np.abs(
+            _flatten(chunk["omega"][selection][event_mask])
+        )
 
         for name, field in (
             ("omega_energy", "energy"),
             ("omega_pt", "pt"),
         ):
-            values = _flatten(chunk[field][selection])
+            values = _flatten(chunk[field][selection][event_mask])
             finite = np.isfinite(omega) & np.isfinite(values)
             counts, _, _ = np.histogram2d(
                 omega[finite],

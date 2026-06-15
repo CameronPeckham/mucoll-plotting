@@ -2,7 +2,7 @@ import numpy as np
 
 from plotting.readers import KINEMATIC_READERS
 from plotting.reducers.histograms import histogram_objects
-from plotting.reducers.selections import kinematic_mask
+from plotting.reducers.selections import kinematic_mask, visible_energy_mask
 
 
 THETA_BINS = np.linspace(0.0, 180.0, 51)
@@ -15,6 +15,7 @@ def reduce_angle_distributions(
     energy_cut=None,
     max_track_pt=None,
     max_track_energy=None,
+    min_visible_energy=None,
     step_size="100 MB",
 ):
     result = {
@@ -40,13 +41,18 @@ def reduce_angle_distributions(
                 max_track_pt=max_track_pt,
                 max_track_energy=max_track_energy,
             )
+            event_mask = visible_energy_mask(
+                chunk,
+                mask,
+                min_visible_energy=min_visible_energy,
+            )
 
             theta_counts += histogram_objects(
-                chunk["theta"][mask],
+                chunk["theta"][mask][event_mask],
                 THETA_BINS,
             )
             phi_counts += histogram_objects(
-                chunk["phi"][mask],
+                chunk["phi"][mask][event_mask],
                 PHI_BINS,
             )
 

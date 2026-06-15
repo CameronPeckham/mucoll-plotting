@@ -3,7 +3,7 @@ import numpy as np
 from plotting.observables.thrust import compute_thrust_and_axis
 from plotting.readers import KINEMATIC_READERS
 from plotting.reducers.event_momenta import iter_event_momenta
-from plotting.reducers.selections import kinematic_mask
+from plotting.reducers.selections import kinematic_mask, visible_energy_mask
 
 
 ONE_MINUS_THRUST_BINS = np.linspace(0.0, 0.5, 51)
@@ -15,6 +15,7 @@ def reduce_thrust(
     energy_cut=None,
     max_track_pt=None,
     max_track_energy=None,
+    min_visible_energy=None,
     step_size="100 MB",
 ):
     result = {
@@ -38,9 +39,14 @@ def reduce_thrust(
                 max_track_pt=max_track_pt,
                 max_track_energy=max_track_energy,
             )
+            event_mask = visible_energy_mask(
+                chunk,
+                mask,
+                min_visible_energy=min_visible_energy,
+            )
             values = []
 
-            for momenta in iter_event_momenta(chunk, mask):
+            for momenta in iter_event_momenta(chunk, mask, event_mask):
                 thrust, _ = compute_thrust_and_axis(momenta)
                 if np.isfinite(thrust):
                     values.append(1.0 - thrust)

@@ -3,7 +3,7 @@ import numpy as np
 from plotting.observables.sphericity import compute_tensor_event_shapes
 from plotting.readers import KINEMATIC_READERS
 from plotting.reducers.event_momenta import iter_event_momenta
-from plotting.reducers.selections import kinematic_mask
+from plotting.reducers.selections import kinematic_mask, visible_energy_mask
 
 
 SHAPE_BINS = {
@@ -20,6 +20,7 @@ def reduce_tensor_event_shapes(
     energy_cut=None,
     max_track_pt=None,
     max_track_energy=None,
+    min_visible_energy=None,
     step_size="100 MB",
 ):
     result = {
@@ -44,9 +45,14 @@ def reduce_tensor_event_shapes(
                 max_track_pt=max_track_pt,
                 max_track_energy=max_track_energy,
             )
+            event_mask = visible_energy_mask(
+                chunk,
+                mask,
+                min_visible_energy=min_visible_energy,
+            )
             values = {name: [] for name in SHAPE_BINS}
 
-            for momenta in iter_event_momenta(chunk, mask):
+            for momenta in iter_event_momenta(chunk, mask, event_mask):
                 shapes = compute_tensor_event_shapes(momenta)
                 if shapes is None:
                     continue

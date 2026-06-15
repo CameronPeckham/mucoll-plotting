@@ -36,3 +36,15 @@ def kinematic_mask(
     )
 
     return mask
+
+
+def visible_energy_mask(chunk, object_mask, min_visible_energy=None):
+    """Select events by their energy sum after object-level cuts."""
+    if min_visible_energy is None:
+        return ak.ones_like(
+            ak.sum(chunk["energy"][object_mask], axis=1),
+            dtype=bool,
+        )
+
+    visible_energy = ak.sum(chunk["energy"][object_mask], axis=1)
+    return visible_energy > min_visible_energy
