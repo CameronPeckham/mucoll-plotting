@@ -12,13 +12,20 @@ from plotting.reducers.thrust import ONE_MINUS_THRUST_BINS
 
 VISIBLE_ENERGY_BINS = np.linspace(0.0, 11000.0, 51)
 LOW_VISIBLE_ENERGY_BINS = np.linspace(0.0, 2000.0, 51)
-CACHE_VERSION = 2
+CACHE_VERSION = 3
+LOW_EVENT_SHAPE_MIN = 1.0e-8
+ZERO_BIN_UPPER_EDGE = np.nextafter(0.0, 1.0)
 EVENT_SHAPE_BINS = {
     "one_minus_thrust": ONE_MINUS_THRUST_BINS,
     **SHAPE_BINS,
 }
 LOW_ENERGY_EVENT_SHAPE_BINS = {
-    name: np.concatenate(([0.0], np.geomspace(1.0e-4, bins[-1], 50)))
+    name: np.concatenate(
+        (
+            [0.0, ZERO_BIN_UPPER_EDGE],
+            np.geomspace(LOW_EVENT_SHAPE_MIN, bins[-1], 50),
+        )
+    )
     for name, bins in EVENT_SHAPE_BINS.items()
 }
 

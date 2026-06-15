@@ -4,26 +4,28 @@ import yaml
 from plotting.workflows import (
     angle_distributions,
     event_shape_energy_correlations,
-    event_shape_low_energy_correlations,
+    event_shape_visible_energy_detail_correlations,
     event_shapes,
     energy_distributions,
-    low_energy_distributions,
     multiplicity,
     summary_readme,
     track_parameter_correlations,
+    visible_energy_detail,
 )
 
 
 WORKFLOW_MAP = {
     "angle_distributions": angle_distributions.run,
     "event_shape_energy_correlations": event_shape_energy_correlations.run,
-    "event_shape_low_energy_correlations": event_shape_low_energy_correlations.run,
+    "event_shape_visible_energy_detail_correlations": (
+        event_shape_visible_energy_detail_correlations.run
+    ),
     "event_shapes": event_shapes.run,
     "energy_distributions": energy_distributions.run,
-    "low_energy_distributions": low_energy_distributions.run,
     "multiplicity": multiplicity.run,
     "summary_readme": summary_readme.run,
     "track_parameter_correlations": track_parameter_correlations.run,
+    "visible_energy_detail": visible_energy_detail.run,
 }
 
 

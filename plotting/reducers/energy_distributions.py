@@ -13,8 +13,8 @@ ENERGY_BINS = np.linspace(0.0, 11000.0, 51)
 LOW_VISIBLE_ENERGY_MAX = 2000.0
 
 
-def _low_visible_energy_bins(zero_suppress):
-    if zero_suppress:
+def _low_visible_energy_bins(min_visible_energy):
+    if min_visible_energy is not None and min_visible_energy >= 0:
         return np.geomspace(1.0, LOW_VISIBLE_ENERGY_MAX, 51)
 
     return np.concatenate(
@@ -29,7 +29,6 @@ def reduce_energy_distributions(
     max_track_pt=None,
     max_track_energy=None,
     min_visible_energy=None,
-    zero_suppress_visible_energy=False,
     step_size="100 MB",
 ):
     names = [
@@ -46,10 +45,7 @@ def reduce_energy_distributions(
         }
         for name in names
     }
-    low_visible_energy_bins = _low_visible_energy_bins(
-        zero_suppress_visible_energy
-    )
-    result["visible_energy"]["suppressed"] = {}
+    low_visible_energy_bins = _low_visible_energy_bins(min_visible_energy)
     result["visible_energy"]["low_bins"] = low_visible_energy_bins
     result["visible_energy"]["low_counts"] = {}
 
@@ -58,7 +54,6 @@ def reduce_energy_distributions(
             name: np.zeros(len(ENERGY_BINS) - 1, dtype=np.int64)
             for name in names
         }
-        suppressed_visible_energy = 0
         low_visible_energy_counts = np.zeros(
             len(low_visible_energy_bins) - 1,
             dtype=np.int64,
@@ -77,9 +72,6 @@ def reduce_energy_distributions(
             pt = chunk["pt"][mask]
             visible_energy = ak.sum(energy, axis=1)
 
-            if zero_suppress_visible_energy:
-                suppressed_visible_energy += int(ak.sum(visible_energy == 0))
-
             event_mask = visible_energy_mask(
                 chunk,
                 mask,
@@ -97,10 +89,6 @@ def reduce_energy_distributions(
                 pt,
                 ENERGY_BINS,
             )
-            if zero_suppress_visible_energy:
-                zero_energy = visible_energy == 0
-                visible_energy = visible_energy[~zero_energy]
-
             counts["visible_energy"] += histogram_events(
                 visible_energy,
                 ENERGY_BINS,
@@ -116,7 +104,6 @@ def reduce_energy_distributions(
 
         for name in names:
             result[name]["counts"][label] = counts[name]
-        result["visible_energy"]["suppressed"][label] = suppressed_visible_energy
         result["visible_energy"]["low_counts"][label] = (
             low_visible_energy_counts
         )

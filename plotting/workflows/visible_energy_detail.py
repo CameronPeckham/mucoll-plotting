@@ -6,9 +6,9 @@ from plotting.workflows.reduced_histograms import cached_reduction
 
 
 def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None, config=None):
-    zero_suppress_visible_energy = (config or {}).get(
-        "zero_suppress_visible_energy",
-        False,
+    min_visible_energy = (config or {}).get("min_visible_energy")
+    excludes_zero = (
+        min_visible_energy is not None and min_visible_energy >= 0
     )
     result = cached_reduction(
         cache_name="energy_distributions",
@@ -20,12 +20,6 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
         energy_cut=energy_cut,
         max_track_pt=max_track_pt,
         config=config,
-        extra_parameters={
-            "zero_suppress_visible_energy": zero_suppress_visible_energy,
-        },
-        extra_reducer_kwargs={
-            "zero_suppress_visible_energy": zero_suppress_visible_energy,
-        },
     )
     labels = list(KINEMATIC_READERS)
     visible_energy = result["visible_energy"]
@@ -36,18 +30,18 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
             for label in labels
         ],
         "bins": visible_energy["low_bins"],
-        "title": "Low-Energy Visible Energy",
+        "title": "Visible Energy Detail",
         "xlabel": r"$E_{vis}$ [GeV]",
         "ylabel": "Events",
-        "xscale": "log" if zero_suppress_visible_energy else "symlog",
+        "xscale": "log" if excludes_zero else "symlog",
         "yscale": "log",
     }
-    if not zero_suppress_visible_energy:
+    if not excludes_zero:
         plot["xscale_kwargs"] = {"linthresh": 1.0}
 
     plot_overlay_histogram_counts_grid(
         plots=[plot],
         labels=labels,
         output_dir=output_dir,
-        filename=f"low_energy_distributions_{job_id}",
+        filename=f"visible_energy_detail_{job_id}",
     )
