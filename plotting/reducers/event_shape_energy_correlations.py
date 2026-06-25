@@ -12,8 +12,8 @@ from plotting.reducers.thrust import ONE_MINUS_THRUST_BINS
 
 VISIBLE_ENERGY_BINS = np.linspace(0.0, 11000.0, 51)
 LOW_VISIBLE_ENERGY_BINS = np.linspace(0.0, 2000.0, 51)
-CACHE_VERSION = 3
-LOW_EVENT_SHAPE_MIN = 1.0e-8
+CACHE_VERSION = 4
+LOW_EVENT_SHAPE_MIN = 1.0e-6
 ZERO_BIN_UPPER_EDGE = np.nextafter(0.0, 1.0)
 EVENT_SHAPE_BINS = {
     "one_minus_thrust": ONE_MINUS_THRUST_BINS,

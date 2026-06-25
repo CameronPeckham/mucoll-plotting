@@ -39,7 +39,7 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
         "",
         f"- Polar angle cut: {_format_value(theta_cut)} degrees",
         f"- Energy cut: {_format_value(energy_cut)} GeV",
-        f"- Minimum visible energy: > {_format_value(min_visible_energy)} GeV",
+        f"- Minimum total reconstructed energy (E_sum): > {_format_value(min_visible_energy)} GeV",
         f"- Track maximum pT: {_format_value(max_track_pt)} GeV",
         f"- Track maximum energy: {_format_value(max_track_energy)} GeV",
     ]

@@ -9,23 +9,23 @@ from plotting.workflows.reduced_histograms import cached_reduction
 
 PLOTS = {
     "one_minus_thrust": {
-        "title": "Visible Energy vs One Minus Thrust",
+        "title": "Event Energy vs One Minus Thrust",
         "xlabel": r"$1 - T$",
     },
     "sphericity": {
-        "title": "Visible Energy vs Sphericity",
+        "title": "Event Energy vs Sphericity",
         "xlabel": r"$S$",
     },
     "aplanarity": {
-        "title": "Visible Energy vs Aplanarity",
+        "title": "Event Energy vs Aplanarity",
         "xlabel": r"$A$",
     },
     "c_parameter": {
-        "title": "Visible Energy vs C-Parameter",
+        "title": "Event Energy vs C-Parameter",
         "xlabel": r"$C$",
     },
     "d_parameter": {
-        "title": "Visible Energy vs D-Parameter",
+        "title": "Event Energy vs D-Parameter",
         "xlabel": r"$D$",
     },
 }
@@ -56,7 +56,7 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
                 "ybins": result[name]["energy_bins"],
                 "title": f"{plot['title']} ({label})",
                 "xlabel": plot["xlabel"],
-                "ylabel": r"$E_{vis}$ [GeV]",
+                "ylabel": r"$E_{sum}$ [GeV]",
                 "zlabel": "Events",
                 "zscale": "log",
             }

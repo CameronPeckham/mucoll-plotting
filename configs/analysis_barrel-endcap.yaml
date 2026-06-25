@@ -1,5 +1,5 @@
-# input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco/reco_output_0.edm4hep.root
-# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_500/barrel-endcap
+# input_file: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco
+# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_1k/barrel-endcap
 
 input_file: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_100k/reco
 output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_100k/barrel-endcap
@@ -25,8 +25,9 @@ workflows:
   - multiplicity
   - event_shapes
   - event_shape_energy_correlations
-  - event_shape_visible_energy_detail_correlations
+  - event_shape_energy_correlations_detail
   - energy_distributions
-  - visible_energy_detail
+  - energy_distributions_detail
+  - barrel_endcap_energy_correlations
   - angle_distributions
   - track_parameter_correlations

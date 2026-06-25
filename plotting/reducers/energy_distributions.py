@@ -10,16 +10,10 @@ from plotting.reducers.selections import kinematic_mask, visible_energy_mask
 
 
 ENERGY_BINS = np.linspace(0.0, 11000.0, 51)
-LOW_VISIBLE_ENERGY_MAX = 2000.0
 
 
-def _low_visible_energy_bins(min_visible_energy):
-    if min_visible_energy is not None and min_visible_energy >= 0:
-        return np.geomspace(1.0, LOW_VISIBLE_ENERGY_MAX, 51)
-
-    return np.concatenate(
-        ([0.0], np.geomspace(1.0, LOW_VISIBLE_ENERGY_MAX, 50))
-    )
+def _detail_energy_bins():
+    return np.geomspace(1.0, ENERGY_BINS[-1], 51)
 
 
 def reduce_energy_distributions(
@@ -45,19 +39,20 @@ def reduce_energy_distributions(
         }
         for name in names
     }
-    low_visible_energy_bins = _low_visible_energy_bins(min_visible_energy)
-    result["visible_energy"]["low_bins"] = low_visible_energy_bins
-    result["visible_energy"]["low_counts"] = {}
+    detail_energy_bins = _detail_energy_bins()
+    for name in names:
+        result[name]["detail_bins"] = detail_energy_bins
+        result[name]["detail_counts"] = {}
 
     for label, reader in KINEMATIC_READERS.items():
         counts = {
             name: np.zeros(len(ENERGY_BINS) - 1, dtype=np.int64)
             for name in names
         }
-        low_visible_energy_counts = np.zeros(
-            len(low_visible_energy_bins) - 1,
-            dtype=np.int64,
-        )
+        detail_counts = {
+            name: np.zeros(len(detail_energy_bins) - 1, dtype=np.int64)
+            for name in names
+        }
 
         for chunk in reader(input_path, step_size=step_size):
             mask = kinematic_mask(
@@ -85,27 +80,38 @@ def reduce_energy_distributions(
                 energy,
                 ENERGY_BINS,
             )
+            detail_counts["object_energy"] += histogram_objects(
+                energy,
+                detail_energy_bins,
+            )
             counts["object_pt"] += histogram_objects(
                 pt,
                 ENERGY_BINS,
+            )
+            detail_counts["object_pt"] += histogram_objects(
+                pt,
+                detail_energy_bins,
             )
             counts["visible_energy"] += histogram_events(
                 visible_energy,
                 ENERGY_BINS,
             )
-            low_visible_energy_counts += histogram_events(
+            detail_counts["visible_energy"] += histogram_events(
                 visible_energy,
-                low_visible_energy_bins,
+                detail_energy_bins,
             )
+            ht = ak.sum(pt, axis=1)
             counts["ht"] += histogram_events(
-                ak.sum(pt, axis=1),
+                ht,
                 ENERGY_BINS,
+            )
+            detail_counts["ht"] += histogram_events(
+                ht,
+                detail_energy_bins,
             )
 
         for name in names:
             result[name]["counts"][label] = counts[name]
-        result["visible_energy"]["low_counts"][label] = (
-            low_visible_energy_counts
-        )
+            result[name]["detail_counts"][label] = detail_counts[name]
 
     return result

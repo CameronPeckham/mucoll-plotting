@@ -4,7 +4,7 @@ from plotting.reducers.energy_distributions import reduce_energy_distributions
 from plotting.workflows.reduced_histograms import cached_reduction
 
 
-REDUCER_VERSION = 4
+REDUCER_VERSION = 5
 
 PLOTS = {
     "object_energy": {
@@ -18,12 +18,12 @@ PLOTS = {
         "ylabel": "Objects",
     },
     "visible_energy": {
-        "title": "Visible Energy",
-        "xlabel": r"$E_{vis}$ [GeV]",
+        "title": "Event Total Reconstructed Energy",
+        "xlabel": r"$E_{sum}$ [GeV]",
         "ylabel": "Events",
     },
     "ht": {
-        "title": "Scalar Visible Transverse Momentum",
+        "title": "Event Total Scalar Transverse Momentum",
         "xlabel": r"$H_T$ [GeV]",
         "ylabel": "Events",
     },

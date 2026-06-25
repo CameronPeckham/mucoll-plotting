@@ -31,7 +31,7 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
                 "counts": result[name]["low_energy_counts"][label],
                 "xbins": result[name]["low_energy_shape_bins"],
                 "ybins": result[name]["low_energy_bins"],
-                "title": f"{plot['title']} ({label}, Detail)",
+                "title": f"{plot['title']} ({label})",
                 "xlabel": plot["xlabel"],
                 "ylabel": r"$E_{vis}$ [GeV]",
                 "zlabel": "Events",
@@ -46,7 +46,7 @@ def run(root_file, output_dir, job_id, theta_cut, energy_cut, max_track_pt=None,
             plots=plot_inputs,
             output_dir=output_dir,
             filename=(
-                "event_shape_visible_energy_detail_correlations_"
+                "event_shape_energy_detail_correlations_"
                 f"{_filename_label(label)}_{job_id}"
             ),
         )
