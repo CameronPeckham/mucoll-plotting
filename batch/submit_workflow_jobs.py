@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-REPO_DIR = Path("/users/ccpeckha/work/bib/mucoll-plotting")
+REPO_DIR = Path("/users/ccpeckha/work/mucoll/mucoll-plotting")
 PYTHON = REPO_DIR / ".venv" / "bin" / "python"
 LOG_DIR = Path("/users/ccpeckha/data/mucoll/ccpeckha/logs")
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
