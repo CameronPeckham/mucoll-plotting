@@ -1,0 +1,66 @@
+import awkward as ak
+import numpy as np
+
+
+MAGNETIC_FIELD = 5.0 # T
+PT_CONVERSION = 0.3 * MAGNETIC_FIELD / 1000 # GeV / (1/mm)
+
+
+def interpret_tracks(raw_tracks, state_location):
+    
+    if state_location == "interaction_point":
+        offset = 0
+    elif state_location == "first_hit":
+        offset = 1
+        
+    si_track_index = raw_tracks["si_tracks_index"]
+    track_states_begin = raw_tracks["track_states_begin"]
+    
+    selected_track_states = track_states_begin[si_track_index] + offset
+
+    # trackState quantities
+    phi_rad = raw_tracks["phi"][selected_track_states]
+    tan_lambda = raw_tracks["tan_lambda"][selected_track_states]
+    omega = raw_tracks["omega"][selected_track_states]
+    d0 = raw_tracks["d0"][selected_track_states]
+    z0 = raw_tracks["z0"][selected_track_states]
+
+    # track quantities
+    chi2 = raw_tracks["chi2"][si_track_index]
+    ndf = raw_tracks["ndf"][si_track_index]
+    nholes = raw_tracks["nholes"][si_track_index]
+    nhits = (raw_tracks["tracker_hits_end"] - raw_tracks["tracker_hits_begin"])[si_track_index]
+
+    # computed quantities
+    abs_omega = np.abs(omega)
+    
+    phi_deg = np.degrees(phi_rad)
+    theta_deg = np.degrees(np.arctan2(ak.ones_like(tan_lambda), tan_lambda))
+    
+    pt_gev = ak.where(abs_omega > 0, PT_CONVERSION / abs_omega, np.inf)
+
+    # massless track approximation
+    px_gev = pt_gev * np.cos(phi_rad)
+    py_gev = pt_gev * np.sin(phi_rad)
+    pz_gev = pt_gev * tan_lambda
+    energy_gev = pt_gev * np.sqrt(1.0 + tan_lambda**2)
+
+    return {
+        "phi_deg": phi_deg,
+        "theta_deg": theta_deg,
+
+        "omega": omega,
+        "tan_lambda": tan_lambda,
+        "d0": d0,
+        "z0": z0,
+
+        "reduced_chi2": chi2 / ndf,
+        "nholes": nholes,
+        "nhits": nhits,
+
+        "pt_gev": pt_gev,
+        "px_gev": px_gev,
+        "py_gev": py_gev,
+        "pz_gev": pz_gev,
+        "energy_gev": energy_gev
+    }

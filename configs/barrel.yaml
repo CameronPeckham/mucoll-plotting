@@ -1,0 +1,23 @@
+# input_dir: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco
+# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_1k/barrel
+
+input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_10k/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_10k/barrel
+
+job_id: WW_10k_B
+step_size: 100 MB
+
+min_theta: 40 # deg
+max_theta: 140 # deg
+min_obj_energy: 1 # GeV
+min_event_energy: 10 # GeV
+
+neutrino_cut: True
+
+track_state_location: "interaction_point" # "first hit"
+track_max_holes: 2 # <
+track_max_reduced_chi2: 3 # <
+track_min_hits: 8 # >
+
+workflows:
+  - workflow

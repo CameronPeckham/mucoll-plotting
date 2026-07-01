@@ -1,10 +1,7 @@
-import numpy as np
 import uproot
 
-from plotting.readers.base import resolve_root_files
 
-
-def iter_pfo_kinematics(path, step_size="100 MB"):
+def pfo_reader(reco_dir, step_size):
     expressions = [
         "PandoraPFOs.momentum.x",
         "PandoraPFOs.momentum.y",
@@ -12,30 +9,10 @@ def iter_pfo_kinematics(path, step_size="100 MB"):
         "PandoraPFOs.energy"
     ]
 
-    for root_file in resolve_root_files(path):
-        with uproot.open(root_file) as handle:
-            tree = handle["events"]
-
-            for arrays in tree.iterate(
-                expressions=expressions,
-                step_size=step_size,
-                library="ak"
-            ):
-                px = arrays["PandoraPFOs.momentum.x"]
-                py = arrays["PandoraPFOs.momentum.y"]
-                pz = arrays["PandoraPFOs.momentum.z"]
-                energy = arrays["PandoraPFOs.energy"]
-
-                pt = np.sqrt(px**2 + py**2)
-                theta = np.degrees(np.arctan2(pt, pz))
-                phi = np.degrees(np.arctan2(py, px))
-
-                yield {
-                    "px": px,
-                    "py": py,
-                    "pz": pz,
-                    "theta": theta,
-                    "phi": phi,
-                    "energy": energy,
-                    "pt": pt
-                }
+    for batch in uproot.iterate(f"{reco_dir}/*.root:events", expressions, step_size=step_size, library="ak"):
+        yield {
+            "px": batch["PandoraPFOs.momentum.x"],
+            "py": batch["PandoraPFOs.momentum.y"],
+            "pz": batch["PandoraPFOs.momentum.z"],
+            "energy": batch["PandoraPFOs.energy"]
+        }
