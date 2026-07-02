@@ -17,6 +17,8 @@ from plotting.cuts.mcparticle import apply_mcparticle_cuts
 from plotting.cuts.pfo import apply_pfo_cuts
 from plotting.cuts.track import apply_track_cuts
 
+from plotting.observables.event_shapes import add_event_shapes
+
 from plotting.plotters import plot_overlay_histogram_grid
 
 
@@ -53,6 +55,7 @@ def run(config):
             min_event_energy,
             neutrino_cut
         )
+        selected_mcparticles = add_event_shapes(selected_mcparticles)
         update_histograms(selected_mcparticles, histograms["MC particle"], HISTOGRAM_SPECS)
 
     for raw_tracks in track_reader(input_dir, step_size):
@@ -67,6 +70,7 @@ def run(config):
             track_max_reduced_chi2,
             track_min_hits
         )
+        selected_tracks = add_event_shapes(selected_tracks)
         update_histograms(selected_tracks, histograms["Track"], HISTOGRAM_SPECS)
 
     for raw_clusters in cluster_reader(input_dir, step_size):
@@ -78,6 +82,7 @@ def run(config):
             min_obj_energy,
             min_event_energy
         )
+        selected_clusters = add_event_shapes(selected_clusters)
         update_histograms(selected_clusters, histograms["Cluster"], HISTOGRAM_SPECS)
 
     for raw_pfos in pfo_reader(input_dir, step_size):
@@ -89,15 +94,24 @@ def run(config):
             min_obj_energy,
             min_event_energy
         )
+        selected_pfos = add_event_shapes(selected_pfos)
         update_histograms(selected_pfos, histograms["PFO"], HISTOGRAM_SPECS)
 
     # ---- event-shape distributions ----
+    plot_overlay_histogram_grid(
+        histograms=histograms,
+        specs=HISTOGRAM_SPECS,
+        names=["one_minus_thrust", "sphericity", "aplanarity", "c_parameter", "d_parameter"],
+        output_dir=output_dir,
+        filename=f"event_shape_distributions_{job_id}"
+    )
 
     # ---- energy-related distributions ----
     plot_overlay_histogram_grid(
         histograms=histograms,
         specs=HISTOGRAM_SPECS,
-        names=["obj_energy", "obj_pt", "event_energy", "event_pt"],
+        names=["obj_energy", "obj_pt", "event_energy", "event_pt",
+               "obj_energy_log", "obj_pt_log", "event_energy_log", "event_pt_log"],
         output_dir=output_dir,
         filename=f"energy_distributions_{job_id}"
     )
@@ -112,3 +126,10 @@ def run(config):
     )
 
     # ---- multiplicity ----
+    plot_overlay_histogram_grid(
+        histograms=histograms,
+        specs=HISTOGRAM_SPECS,
+        names=["multiplicity"],
+        output_dir=output_dir,
+        filename=f"multiplicity_{job_id}"
+    )

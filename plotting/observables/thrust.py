@@ -57,7 +57,7 @@ def _iterative_thrust_fallback(momenta, max_iterations=100, tolerance=1e-12):
     return best_thrust, best_axis
 
 
-def compute_thrust_and_axis(momenta):
+def compute_thrust_and_axis(momenta, exact_particle_limit=30):
     """Compute thrust T and thrust axis n for one event."""
     p = np.asarray(momenta, dtype=float)
     if p.ndim != 2 or p.shape[1] != 3:
@@ -75,6 +75,9 @@ def compute_thrust_and_axis(momenta):
     momentum_sum = np.sum(magnitudes)
     if momentum_sum == 0.0:
         return np.nan, None
+
+    if n_particles > exact_particle_limit:
+        return _iterative_thrust_fallback(p)
 
     best_val = 0.0
     best_axis = None

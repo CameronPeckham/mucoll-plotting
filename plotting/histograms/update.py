@@ -14,7 +14,10 @@ def update_histograms(collection, histograms, specs):
         elif type == "event_sum":
             values = ak.to_numpy(ak.sum(collection[field], axis=1))
 
-        # elif type == "event_shape":
-        #     values = 
+        elif type == "multiplicity":
+            values = ak.to_numpy(ak.num(collection[field], axis=1))
+
+        elif type == "event_shape":
+            values = np.asarray(collection[field])
         
         hist["counts"] += np.histogram(values, bins=spec["bins"])[0]

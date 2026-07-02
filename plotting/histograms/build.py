@@ -2,15 +2,15 @@ import numpy as np
 
 
 HISTOGRAM_SPECS = {
-    # "multiplicity": {
-    #     "type": "object",
-    #     "field": "",
-    #     "bins": np.linspace(0, 200, 51),
-    #     "title": "Object Multiplicity",
-    #     "xlabel": "Objects per Event",
-    #     "ylabel": "Events",
-    #     "yscale": "log"
-    # },
+    "multiplicity": {
+        "type": "multiplicity",
+        "field": "energy_gev",
+        "bins": np.linspace(0, 200, 51),
+        "title": "Object Multiplicity",
+        "xlabel": "Objects per Event",
+        "ylabel": "Events",
+        "yscale": "log"
+    },
     "phi": {
         "type": "object",
         "field": "phi_deg",
@@ -36,16 +36,6 @@ HISTOGRAM_SPECS = {
         "ylabel": "Objects",
         "yscale": "log"
     },
-    # "obj_energy_log": {
-    #     "type": "object",
-    #     "field": "energy_gev",
-    #     "bins": np.geomspace(1.0, 11000.0, 51),
-    #     "title": "Object Energy",
-    #     "xlabel": r"$E$ [GeV]",
-    #     "ylabel": "Objects",
-    #     "xscale": "log",
-    #     "yscale": "log"
-    # },
     "obj_pt": {
         "type": "object",
         "field": "pt_gev",
@@ -55,16 +45,6 @@ HISTOGRAM_SPECS = {
         "ylabel": "Objects",
         "yscale": "log"
     },
-    # "obj_pt_log": {
-    #     "type": "object",
-    #     "field": "pt_gev",
-    #     "bins": np.geomspace(1.0, 11000.0, 51),
-    #     "title": "Object Transverse Momentum",
-    #     "xlabel": r"$p_T$ [GeV]",
-    #     "ylabel": "Objects",
-    #     "xscale": "log",
-    #     "yscale": "log"            
-    # },
     "event_energy": {
         "type": "event_sum",
         "field": "energy_gev",
@@ -74,16 +54,6 @@ HISTOGRAM_SPECS = {
         "ylabel": "Events",
         "yscale": "log"
     },
-    # "event_energy_log": {
-    #     "type": "event_sum",
-    #     "field": "energy_gev",
-    #     "bins": np.geomspace(1.0, 11000.0, 51),
-    #     "title": "Event Total Reconstructed Energy",
-    #     "xlabel": r"$E_{sum}$ [GeV]",
-    #     "ylabel": "Events",
-    #     "xscale": "log",
-    #     "yscale": "log"   
-    # },
     "event_pt": {
         "type": "event_sum",
         "field": "pt_gev",
@@ -93,61 +63,91 @@ HISTOGRAM_SPECS = {
         "ylabel": "Events",
         "yscale": "log"
     },
-    # "event_pt_log": {
-    #     "type": "event_sum",
-    #     "field": "pt_gev",
-    #     "bins": np.geomspace(1.0, 11000.0, 51),
-    #     "title": "Event Total Scalar Transverse Momentum",
-    #     "xlabel": r"$S_T$ [GeV]",
-    #     "ylabel": "Events",
-    #     "xscale": "log",
-    #     "yscale": "log"
-    # },
-    # "one_minus_thrust": {
-    #     "type": "event_shape",
-    #     "field": "",
-    #     "bins": np.linspace(0.0, 0.5, 51),
-    #     "title": "One Minus Thrust",
-    #     "xlabel": r"$1 - T$",
-    #     "ylabel": "Events",
-    #     "yscale": "log"
-    # },
-    # "sphericity": {
-    #     "type": "event_shape",
-    #     "field": "",
-    #     "bins": np.linspace(0.0, 1.0, 51),
-    #     "title": "Sphericity",
-    #     "xlabel": r"$S$",
-    #     "ylabel": "Events",
-    #     "yscale": "log"
-    # },
-    # "aplanarity": {
-    #     "type": "event_shape",
-    #     "field": "",
-    #     "bins": np.linspace(0.0, 0.5, 51),
-    #     "title": "Aplanarity",
-    #     "xlabel": r"$A$",
-    #     "ylabel": "Events",
-    #     "yscale": "log"
-    # },
-    # "c_parameter": {
-    #     "type": "event_shape",
-    #     "field": "",
-    #     "bins": np.linspace(0.0, 1.0, 51),
-    #     "title": "C-Parameter",
-    #     "xlabel": r"$C$",
-    #     "ylabel": "Events",
-    #     "yscale": "log"
-    # },
-    # "d-parameter": {
-    #     "type": "event_shape",
-    #     "field": "",
-    #     "bins": np.linspace(0.0, 1.0, 51),
-    #     "title": "D-Parameter",
-    #     "xlabel": r"$D$",
-    #     "ylabel": "Events",
-    #     "yscale": "log"
-    # }
+    "obj_energy_log": {
+        "type": "object",
+        "field": "energy_gev",
+        "bins": np.geomspace(1.0, 11000.0, 51),
+        "title": "Object Energy",
+        "xlabel": r"$E$ [GeV]",
+        "ylabel": "Objects",
+        "xscale": "log",
+        "yscale": "log"
+    },
+    "obj_pt_log": {
+        "type": "object",
+        "field": "pt_gev",
+        "bins": np.geomspace(1.0, 11000.0, 51),
+        "title": "Object Transverse Momentum",
+        "xlabel": r"$p_T$ [GeV]",
+        "ylabel": "Objects",
+        "xscale": "log",
+        "yscale": "log"            
+    },
+    "event_energy_log": {
+        "type": "event_sum",
+        "field": "energy_gev",
+        "bins": np.geomspace(1.0, 11000.0, 51),
+        "title": "Event Total Reconstructed Energy",
+        "xlabel": r"$E_{sum}$ [GeV]",
+        "ylabel": "Events",
+        "xscale": "log",
+        "yscale": "log"   
+    },
+    "event_pt_log": {
+        "type": "event_sum",
+        "field": "pt_gev",
+        "bins": np.geomspace(1.0, 11000.0, 51),
+        "title": "Event Total Scalar Transverse Momentum",
+        "xlabel": r"$S_T$ [GeV]",
+        "ylabel": "Events",
+        "xscale": "log",
+        "yscale": "log"
+    },
+    "one_minus_thrust": {
+        "type": "event_shape",
+        "field": "one_minus_thrust",
+        "bins": np.linspace(0.0, 0.5, 51),
+        "title": "One Minus Thrust",
+        "xlabel": r"$1 - T$",
+        "ylabel": "Events",
+        "yscale": "log"
+    },
+    "sphericity": {
+        "type": "event_shape",
+        "field": "sphericity",
+        "bins": np.linspace(0.0, 1.0, 51),
+        "title": "Sphericity",
+        "xlabel": r"$S$",
+        "ylabel": "Events",
+        "yscale": "log"
+    },
+    "aplanarity": {
+        "type": "event_shape",
+        "field": "aplanarity",
+        "bins": np.linspace(0.0, 0.5, 51),
+        "title": "Aplanarity",
+        "xlabel": r"$A$",
+        "ylabel": "Events",
+        "yscale": "log"
+    },
+    "c_parameter": {
+        "type": "event_shape",
+        "field": "c_parameter",
+        "bins": np.linspace(0.0, 1.0, 51),
+        "title": "C-Parameter",
+        "xlabel": r"$C$",
+        "ylabel": "Events",
+        "yscale": "log"
+    },
+    "d_parameter": {
+        "type": "event_shape",
+        "field": "d_parameter",
+        "bins": np.linspace(0.0, 1.0, 51),
+        "title": "D-Parameter",
+        "xlabel": r"$D$",
+        "ylabel": "Events",
+        "yscale": "log"
+    }
 }
 
 

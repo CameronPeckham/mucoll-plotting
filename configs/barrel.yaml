@@ -5,7 +5,7 @@ input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_10k/reco
 output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_10k/barrel
 
 job_id: WW_10k_B
-step_size: 100 MB
+step_size: 10 MB
 
 min_theta: 40 # deg
 max_theta: 140 # deg

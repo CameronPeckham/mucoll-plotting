@@ -1,20 +1,6 @@
 import os
+from math import ceil
 import matplotlib.pyplot as plt
-from matplotlib.colors import LogNorm
-import numpy as np
-
-
-def _ensure_output_dir(output_dir):
-    os.makedirs(output_dir, exist_ok=True)
-    return output_dir
-
-
-def _subplot_grid(n_plots):
-    if n_plots <= 3:
-        return 1, n_plots
-    if n_plots == 4:
-        return 2, 2
-    return int(np.ceil(n_plots / 3)), 3
 
 
 def plot_overlay_histogram_grid(
@@ -24,14 +10,15 @@ def plot_overlay_histogram_grid(
     output_dir,
     filename,
 ):
-    output_dir = _ensure_output_dir(output_dir)
     n_plots = len(names)
-    n_rows, n_cols = _subplot_grid(n_plots)
+    n_cols = min(4, n_plots)
+    n_rows = ceil(n_plots / n_cols)
 
     fig, axes = plt.subplots(
         n_rows,
         n_cols,
-        figsize=(5.0 * n_cols, 3.8 * n_rows),
+        figsize=(5 * n_cols, 3.8 * n_rows),
+        layout="constrained",
         squeeze=False,
     )
     axes = axes.ravel()
@@ -53,9 +40,5 @@ def plot_overlay_histogram_grid(
     for ax in axes[n_plots:]:
         ax.set_visible(False)
 
-    fig.tight_layout()
-
-    png_path = os.path.join(output_dir, f"{filename}.png")
-
-    fig.savefig(png_path, dpi=300)
+    fig.savefig(os.path.join(output_dir, f"{filename}.png"), dpi=300)
     plt.close(fig)
