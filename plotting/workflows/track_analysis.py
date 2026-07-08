@@ -32,7 +32,7 @@ TRACK_ANALYSIS_HISTOGRAM_SPECS = {
     "holes": {
         "type": "object",
         "field": "nholes",
-        "bins": np.linspace(0, 20, 21),
+        "bins": np.arange(-0.5, 5.5, 1),
         "title": "Track Holes",
         "xlabel": "Holes",
         "ylabel": "Tracks",
@@ -41,7 +41,7 @@ TRACK_ANALYSIS_HISTOGRAM_SPECS = {
     "chi2": {
         "type": "object",
         "field": "chi2",
-        "bins": np.concatenate(([0.0], np.geomspace(1.0e-3, 1.0e4, 71))),
+        "bins": np.concatenate(([0.0], np.geomspace(1.0e-3, 30.0, 71))),
         "title": r"Track $\chi^2$",
         "xlabel": r"$\chi^2$",
         "ylabel": "Tracks",
@@ -51,7 +51,7 @@ TRACK_ANALYSIS_HISTOGRAM_SPECS = {
     "ndf": {
         "type": "object",
         "field": "ndf",
-        "bins": np.linspace(0, 200, 51),
+        "bins": np.arange(-0.5, 12.5, 1),
         "title": "Track NDF",
         "xlabel": "NDF",
         "ylabel": "Tracks",
@@ -60,7 +60,7 @@ TRACK_ANALYSIS_HISTOGRAM_SPECS = {
     "hits": {
         "type": "object",
         "field": "nhits",
-        "bins": np.linspace(0, 100, 51),
+        "bins": np.arange(-0.5, 12.5, 1),
         "title": "Track Hits",
         "xlabel": "Hits",
         "ylabel": "Tracks",
@@ -69,7 +69,7 @@ TRACK_ANALYSIS_HISTOGRAM_SPECS = {
     "reduced_chi2": {
         "type": "object",
         "field": "reduced_chi2",
-        "bins": np.concatenate(([0.0], np.geomspace(1.0e-3, 1.0e4, 71))),
+        "bins": np.concatenate(([0.0], np.geomspace(1.0e-3, 5.0, 71))),
         "title": r"Track Reduced $\chi^2$",
         "xlabel": r"$\chi^2 / \mathrm{NDF}$",
         "ylabel": "Tracks",
