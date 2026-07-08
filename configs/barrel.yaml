@@ -14,10 +14,11 @@ min_event_energy: 10 # GeV
 
 neutrino_cut: True
 
-track_state_location: "interaction_point" # "first hit"
-track_max_holes: 2 # <
-track_max_reduced_chi2: 3 # <
-track_min_hits: 8 # >
+track_state_location: "interaction_point" # "first_hit"
+track_max_holes: None # <
+track_max_reduced_chi2: None # <
+track_min_hits: None # >
 
 workflows:
-  - workflow
+  # - workflow
+  - track_analysis

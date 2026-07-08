@@ -3,6 +3,29 @@ from math import ceil
 import matplotlib.pyplot as plt
 
 
+def plot_histogram_grid(
+    histograms,
+    specs,
+    name,
+    output_dir,
+    filename,
+):
+    spec = specs[name]
+
+    fig, ax = plt.subplots(figsize=(5, 3.8), layout="constrained")
+    counts = histograms[name]["counts"]
+    ax.stairs(counts, spec["bins"])
+    ax.set_title(spec["title"])
+    ax.set_xlabel(spec["xlabel"])
+    ax.set_ylabel(spec["ylabel"])
+    ax.set_xscale(spec.get("xscale", "linear"))
+    ax.set_yscale(spec.get("yscale", "linear"))
+
+    os.makedirs(output_dir, exist_ok=True)
+    fig.savefig(os.path.join(output_dir, f"{filename}.png"), dpi=300)
+    plt.close(fig)
+
+
 def plot_overlay_histogram_grid(
     histograms,
     specs,
@@ -40,5 +63,6 @@ def plot_overlay_histogram_grid(
     for ax in axes[n_plots:]:
         ax.set_visible(False)
 
+    os.makedirs(output_dir, exist_ok=True)
     fig.savefig(os.path.join(output_dir, f"{filename}.png"), dpi=300)
     plt.close(fig)

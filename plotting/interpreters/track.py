@@ -54,7 +54,8 @@ def interpret_tracks(raw_tracks, state_location):
         "d0": d0,
         "z0": z0,
 
-        "reduced_chi2": chi2 / ndf,
+        "chi2": chi2,
+        "ndf": ndf,
         "nholes": nholes,
         "nhits": nhits,
 
