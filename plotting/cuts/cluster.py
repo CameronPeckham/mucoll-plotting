@@ -1,5 +1,4 @@
 import awkward as ak
-import numpy as np
 
 
 def apply_cluster_cuts(

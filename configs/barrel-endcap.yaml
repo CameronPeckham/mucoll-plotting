@@ -1,16 +1,16 @@
-# input_dir: /Users/cameronpeckham/Documents/Research/mucoll/jobs/WW_1k/reco
-# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/WW_1k/barrel-endcap
+# input_dir: /Users/cameronpeckham/Documents/Research/mucoll/jobs/bib_10/reco
+# output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/bib_10/barrel-endcap
 
-input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/WW_10k/reco
-output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/WW_10k/barrel-endcap
+input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_25%_100/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_25%_100/barrel-endcap
 
-job_id: WW_10k_E
+job_id: bib_25%_100_BE
 step_size: 10 MB
 
-min_theta: 20 # deg
-max_theta: 160 # deg
-min_obj_energy: 1 # GeV
-min_event_energy: 10 # GeV
+min_theta: 10 # deg
+max_theta: 170 # deg
+min_obj_energy: 0 # GeV
+min_event_energy: 0 # GeV
 
 neutrino_cut: True
 
@@ -20,5 +20,5 @@ track_max_reduced_chi2: null # <
 track_min_hits: null # >
 
 workflows:
-  # - workflow
-  - track_analysis
+  - workflow
+  # - track_analysis

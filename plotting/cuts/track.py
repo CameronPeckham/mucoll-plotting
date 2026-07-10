@@ -17,16 +17,11 @@ def apply_track_cuts(
     nholes = tracks["nholes"]
     nhits = tracks["nhits"]
     
-    object_mask = ak.ones_like(theta_deg, dtype=bool)
-
-    if min_theta is not None:
-        object_mask = object_mask & (theta_deg > min_theta)
-
-    if max_theta is not None:
-        object_mask = object_mask & (theta_deg < max_theta)
-
-    if min_obj_energy is not None:
-        object_mask = object_mask & (obj_energy_gev > min_obj_energy)
+    object_mask = (
+        (theta_deg > min_theta)
+        & (theta_deg < max_theta)
+        & (obj_energy_gev > min_obj_energy)
+    )
 
     if max_holes is not None:
         object_mask = object_mask & (nholes < max_holes)
@@ -42,10 +37,7 @@ def apply_track_cuts(
     
     # event-level cut
     event_energy_gev = ak.sum(filtered_tracks["energy_gev"], axis=1)
-    event_mask = ak.ones_like(event_energy_gev, dtype=bool)
-
-    if min_event_energy is not None:
-        event_mask = event_mask & (event_energy_gev > min_event_energy)
+    event_mask = event_energy_gev > min_event_energy
 
     final_tracks = {key: value[event_mask] for key, value in filtered_tracks.items()}
 
