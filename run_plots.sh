@@ -7,7 +7,9 @@ LOG_DIR=/users/ccpeckha/data/mucoll/ccpeckha/logs
 
 mkdir -p "$LOG_DIR"
 
-for config in configs/*.yaml; do
+cd "$REPO_DIR"
+
+for config in "$REPO_DIR"/configs/*.yaml; do
     name=$(basename "$config" .yaml)
 
     sbatch \

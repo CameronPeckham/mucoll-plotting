@@ -1,5 +1,10 @@
 import os
 from math import ceil
+
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 
 
@@ -22,8 +27,10 @@ def plot_histogram_grid(
     ax.set_yscale(spec.get("yscale", "linear"))
 
     os.makedirs(output_dir, exist_ok=True)
-    fig.savefig(os.path.join(output_dir, f"{filename}.png"), dpi=300)
+    output_path = os.path.join(output_dir, f"{filename}.png")
+    fig.savefig(output_path, dpi=300)
     plt.close(fig)
+    print(f"Wrote {output_path}", flush=True)
 
 
 def plot_overlay_histogram_grid(
@@ -64,5 +71,7 @@ def plot_overlay_histogram_grid(
         ax.set_visible(False)
 
     os.makedirs(output_dir, exist_ok=True)
-    fig.savefig(os.path.join(output_dir, f"{filename}.png"), dpi=300)
+    output_path = os.path.join(output_dir, f"{filename}.png")
+    fig.savefig(output_path, dpi=300)
     plt.close(fig)
+    print(f"Wrote {output_path}", flush=True)
