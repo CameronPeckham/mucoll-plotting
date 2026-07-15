@@ -2,14 +2,14 @@ import argparse
 import yaml
 
 from plotting.workflows import (
-    track_analysis,
-    workflow
+    all,
+    track_analysis
 )
 
 
 WORKFLOW_MAP = {
     "track_analysis": track_analysis.run,
-    "workflow": workflow.run
+    "workflow": all.run
 }
 
 

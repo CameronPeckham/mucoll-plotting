@@ -30,6 +30,7 @@ def interpret_tracks(raw_tracks, state_location):
     ndf = raw_tracks["ndf"][si_track_index]
     nholes = raw_tracks["nholes"][si_track_index]
     nhits = (raw_tracks["tracker_hits_end"] - raw_tracks["tracker_hits_begin"])[si_track_index]
+    reduced_chi2 = chi2 / ndf
 
     # computed quantities
     abs_omega = np.abs(omega)
@@ -58,6 +59,7 @@ def interpret_tracks(raw_tracks, state_location):
         "ndf": ndf,
         "nholes": nholes,
         "nhits": nhits,
+        "reduced_chi2": reduced_chi2,
 
         "pt_gev": pt_gev,
         "px_gev": px_gev,

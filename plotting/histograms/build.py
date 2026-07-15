@@ -147,7 +147,54 @@ HISTOGRAM_SPECS = {
         "xlabel": r"$D$",
         "ylabel": "Events",
         "yscale": "log"
-    }
+    },
+    "holes": {
+        "type": "object",
+        "field": "nholes",
+        "bins": np.arange(0, 10),
+        "title": "Track Holes",
+        "xlabel": "Holes",
+        "ylabel": "Tracks",
+        "yscale": "log",
+    },
+    "chi2": {
+        "type": "object",
+        "field": "chi2",
+        "bins": np.concatenate(([0.0], np.geomspace(1.0e-3, 30.0, 71))),
+        "title": r"Track $\chi^2$",
+        "xlabel": r"$\chi^2$",
+        "ylabel": "Tracks",
+        "xscale": "log",
+        "yscale": "log",
+    },
+    "ndf": {
+        "type": "object",
+        "field": "ndf",
+        "bins": np.arange(-0.5, 12.5, 1),
+        "title": "Track NDF",
+        "xlabel": "NDF",
+        "ylabel": "Tracks",
+        "yscale": "log",
+    },
+    "hits": {
+        "type": "object",
+        "field": "nhits",
+        "bins": np.arange(-0.5, 12.5, 1),
+        "title": "Track Hits",
+        "xlabel": "Hits",
+        "ylabel": "Tracks",
+        "yscale": "log",
+    },
+    "reduced_chi2": {
+        "type": "object",
+        "field": "reduced_chi2",
+        "bins": np.concatenate(([0.0], np.geomspace(1.0e-3, 5.0, 71))),
+        "title": r"Track Reduced $\chi^2$",
+        "xlabel": r"$\chi^2 / \mathrm{NDF}$",
+        "ylabel": "Tracks",
+        "xscale": "log",
+        "yscale": "log",
+    },
 }
 
 

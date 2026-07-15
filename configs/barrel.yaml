@@ -1,16 +1,16 @@
 # input_dir: /Users/cameronpeckham/Documents/Research/mucoll/jobs/pgun
 # output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/pgun/barrel
 
-input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_25%_100/reco
-output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_25%_100/barrel
+input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_1k/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_1k/barrel
 
-job_id: bib_25%_100_B
+job_id: bib_1k_B
 step_size: 10 MB
 
 min_theta: 40 # deg
 max_theta: 140 # deg
-min_obj_energy: 0 # GeV
-min_event_energy: 0 # GeV
+min_obj_energy: null # GeV
+min_event_energy: null # GeV
 
 neutrino_cut: True
 
@@ -21,4 +21,4 @@ track_min_hits: null # >
 
 workflows:
   - workflow
-  # - track_analysis
+  - track_analysis
