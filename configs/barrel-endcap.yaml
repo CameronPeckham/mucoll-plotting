@@ -20,5 +20,5 @@ track_max_reduced_chi2: null # <
 track_min_hits: null # >
 
 workflows:
-  - workflow
+  - overlay
   - track_analysis
