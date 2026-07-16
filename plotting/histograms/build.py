@@ -5,7 +5,7 @@ HISTOGRAM_SPECS = {
     "multiplicity": {
         "type": "multiplicity",
         "field": "energy_gev",
-        "bins": np.linspace(0, 20000, 51),
+        "bins": np.linspace(0, 2000, 51),
         "title": "Object Multiplicity",
         "xlabel": "Objects per Event",
         "ylabel": "Events",
@@ -48,7 +48,7 @@ HISTOGRAM_SPECS = {
     "event_energy": {
         "type": "event_sum",
         "field": "energy_gev",
-        "bins": np.linspace(0.0, 100000.0, 51),
+        "bins": np.linspace(0.0, 11000.0, 51),
         "title": "Event Total Reconstructed Energy",
         "xlabel": r"$E_{sum}$ [GeV]",
         "ylabel": "Events",
@@ -57,7 +57,7 @@ HISTOGRAM_SPECS = {
     "event_pt": {
         "type": "event_sum",
         "field": "pt_gev",
-        "bins": np.linspace(0.0, 100000.0, 51),
+        "bins": np.linspace(0.0, 11000.0, 51),
         "title": "Event Total Scalar Transverse Momentum",
         "xlabel": r"$S_T$ [GeV]",
         "ylabel": "Events",
@@ -86,7 +86,7 @@ HISTOGRAM_SPECS = {
     "event_energy_log": {
         "type": "event_sum",
         "field": "energy_gev",
-        "bins": np.geomspace(1.0, 100000.0, 51),
+        "bins": np.geomspace(1.0, 11000.0, 51),
         "title": "Event Total Reconstructed Energy",
         "xlabel": r"$E_{sum}$ [GeV]",
         "ylabel": "Events",
@@ -96,7 +96,7 @@ HISTOGRAM_SPECS = {
     "event_pt_log": {
         "type": "event_sum",
         "field": "pt_gev",
-        "bins": np.geomspace(1.0, 100000.0, 51),
+        "bins": np.geomspace(1.0, 11000.0, 51),
         "title": "Event Total Scalar Transverse Momentum",
         "xlabel": r"$S_T$ [GeV]",
         "ylabel": "Events",
