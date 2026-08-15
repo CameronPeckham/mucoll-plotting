@@ -1,10 +1,10 @@
 # input_dir: /Users/cameronpeckham/Documents/Research/mucoll/jobs/pgun
 # output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/pgun/barrel
 
-input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_1k/reco
-output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_1k/barrel
+input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_500/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_334/barrel
 
-job_id: bib_1k_B
+job_id: bib_334_B
 step_size: 10 MB
 
 min_theta: 40 # deg

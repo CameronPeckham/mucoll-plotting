@@ -1,8 +1,11 @@
+"""Convert raw cluster positions and energies into common kinematic fields."""
+
 import awkward as ak
 import numpy as np
 
 
 def interpret_clusters(raw_clusters):
+    """Treat clusters as massless objects directed from the origin."""
     x_mm = raw_clusters["x"]
     y_mm = raw_clusters["y"]
     z_mm = raw_clusters["z"]
@@ -14,8 +17,11 @@ def interpret_clusters(raw_clusters):
     phi_deg = np.degrees(np.arctan2(y_mm, x_mm))
     theta_deg = np.degrees(np.arctan2(rt_mm, z_mm))
     
-    # assuming massless clusters
+    # A cluster has an energy and position but no measured momentum. Under the
+    # massless approximation, its momentum magnitude equals its energy and its
+    # position supplies the direction.
     valid_r = r_mm > 0
+    # Substitute a harmless denominator before masking origin-valued clusters.
     safe_r = ak.where(valid_r, r_mm, 1.0)
     px_gev = ak.where(valid_r, energy_gev * x_mm / safe_r, 0.0)
     py_gev = ak.where(valid_r, energy_gev * y_mm / safe_r, 0.0)

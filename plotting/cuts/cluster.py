@@ -1,3 +1,5 @@
+"""Object- and event-level selections for reconstructed clusters."""
+
 import awkward as ak
 
 
@@ -8,7 +10,8 @@ def apply_cluster_cuts(
         min_obj_energy,
         min_event_energy    
 ):
-    # object-level cut
+    """Apply angular/energy cuts while preserving jagged event structure."""
+    # Object masks filter entries inside each event.
     theta_deg = clusters["theta_deg"]
     obj_energy_gev = clusters["energy_gev"]
         
@@ -19,7 +22,7 @@ def apply_cluster_cuts(
 
     filtered_clusters = {key: value[object_mask] for key, value in clusters.items()}
     
-    # event-level cut
+    # Event masks filter whole events after the object selection.
     if min_event_energy is None:
         return filtered_clusters
 

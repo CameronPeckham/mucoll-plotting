@@ -1,3 +1,5 @@
+"""Object- and event-level selections for reconstructed tracks."""
+
 import awkward as ak
 
 
@@ -11,7 +13,8 @@ def apply_track_cuts(
         max_reduced_chi2,
         min_hits        
 ):
-    # object-level cut
+    """Apply acceptance, energy, and track-quality selections."""
+    # Object masks filter entries inside each event.
     theta_deg = tracks["theta_deg"]
     obj_energy_gev = tracks["energy_gev"]
     
@@ -34,7 +37,7 @@ def apply_track_cuts(
 
     filtered_tracks = {key: value[object_mask] for key, value in tracks.items()}
     
-    # event-level cut
+    # Event energy is evaluated only from tracks that survived the cuts above.
     if min_event_energy is None:
         return filtered_tracks
 

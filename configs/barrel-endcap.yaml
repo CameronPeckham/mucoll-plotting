@@ -1,10 +1,10 @@
 # input_dir: /Users/cameronpeckham/Documents/Research/mucoll/jobs/bib_10/reco
 # output_dir: /Users/cameronpeckham/Documents/Research/mucoll/plots/bib_10/barrel-endcap
 
-input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_1k/reco
-output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_1k/barrel-endcap
+input_dir: /users/ccpeckha/data/mucoll/ccpeckha/jobs/bib_500/reco
+output_dir: /users/ccpeckha/data/mucoll/ccpeckha/plots/bib_334/barrel-endcap
 
-job_id: bib_1k_BE
+job_id: bib_334_BE
 step_size: 10 MB
 
 min_theta: 10 # deg

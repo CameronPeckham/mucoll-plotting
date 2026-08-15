@@ -1,6 +1,10 @@
+"""Histogram definitions shared by the plotting workflows."""
+
 import numpy as np
 
 
+# Each spec declares how values are reduced (per object or per event) as well
+# as all binning and presentation settings needed by the plotters.
 HISTOGRAM_SPECS = {
     "multiplicity": {
         "type": "multiplicity",
@@ -199,6 +203,7 @@ HISTOGRAM_SPECS = {
 
 
 def build_histograms(specs):
+    """Allocate an empty integer count array for every histogram spec."""
     histograms = {}
     for name, spec in specs.items():
         histograms[name] = {"counts": np.zeros(len(spec["bins"]) - 1, dtype=np.int64)}

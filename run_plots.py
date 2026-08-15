@@ -1,3 +1,5 @@
+"""Command-line entry point for configured plotting workflows."""
+
 import argparse
 
 import yaml
@@ -13,14 +15,20 @@ WORKFLOW_MAP = {
 
 
 def main():
+    """Load a YAML configuration and run its requested workflows in order."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", required=True)
-    parser.add_argument("--workflow", action="append")
+    parser.add_argument("--config", required=True, help="Path to a plotting YAML file")
+    parser.add_argument(
+        "--workflow",
+        action="append",
+        help="Workflow to run; repeat to override the configuration's workflow list",
+    )
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
         config = yaml.safe_load(f)
 
+    # Command-line selections replace, rather than extend, the configured list.
     workflows = args.workflow or config["workflows"]
     print(f"Config: {args.config}", flush=True)
     print(f"Input directory: {config['input_dir']}", flush=True)

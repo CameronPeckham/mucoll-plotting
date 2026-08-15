@@ -1,3 +1,5 @@
+"""Object- and event-level selections for particle-flow objects."""
+
 import awkward as ak
 
 
@@ -8,7 +10,8 @@ def apply_pfo_cuts(
         min_obj_energy,
         min_event_energy    
 ):
-    # object-level cut
+    """Apply angular/energy cuts while preserving jagged event structure."""
+    # Object masks filter entries inside each event.
     theta_deg = pfos["theta_deg"]
     obj_energy_gev = pfos["energy_gev"]
         
@@ -19,7 +22,7 @@ def apply_pfo_cuts(
 
     filtered_pfos = {key: value[object_mask] for key, value in pfos.items()}
     
-    # event-level cut
+    # Event masks filter whole events after the object selection.
     if min_event_energy is None:
         return filtered_pfos
     

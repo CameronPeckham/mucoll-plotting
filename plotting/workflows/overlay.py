@@ -1,3 +1,5 @@
+"""Overlay common distributions for MC particles, tracks, clusters, and PFOs."""
+
 from plotting.histograms.build import HISTOGRAM_SPECS
 from plotting.histograms.build import build_histograms
 from plotting.histograms.update import update_histograms
@@ -45,6 +47,7 @@ OVERLAY_HISTOGRAM_SPECS = {name: HISTOGRAM_SPECS[name] for name in OVERLAY_HISTO
 
 
 def run(config):
+    """Execute the collection-overlay workflow described by ``config``."""
 
     input_dir = config["input_dir"]
     output_dir = config["output_dir"]
@@ -60,6 +63,8 @@ def run(config):
     track_max_reduced_chi2 = config["track_max_reduced_chi2"]
     track_min_hits = config["track_min_hits"]
 
+    # Collections are accumulated independently because readers have
+    # different available branches
     histograms = {
         "MC particle": build_histograms(OVERLAY_HISTOGRAM_SPECS),
         "Track": build_histograms(OVERLAY_HISTOGRAM_SPECS),
@@ -67,6 +72,8 @@ def run(config):
         "PFO": build_histograms(OVERLAY_HISTOGRAM_SPECS)
     }
 
+    # Each collection follows the same read -> interpret -> cut ->
+    # histogram pipeline while keeping memory bounded by step_size.
     for raw_mcparticles in mcparticle_reader(input_dir, step_size):
         mcparticles = interpret_mcparticles(raw_mcparticles)
         selected_mcparticles = apply_mcparticle_cuts(

@@ -1,8 +1,11 @@
+"""Derive common angular and transverse quantities for Pandora PFOs."""
+
 import awkward as ak
 import numpy as np
 
 
 def interpret_pfos(raw_pfos):
+    """Return PFO kinematics in the field convention used by workflows."""
     px_gev = raw_pfos["px"]
     py_gev = raw_pfos["py"]
     pz_gev = raw_pfos["pz"]

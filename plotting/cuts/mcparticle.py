@@ -1,3 +1,5 @@
+"""Object- and event-level selections for generator particles."""
+
 import awkward as ak
 import numpy as np
 
@@ -10,7 +12,8 @@ def apply_mcparticle_cuts(
         min_event_energy,
         remove_neutrinos    
 ):
-    # object-level cut
+    """Apply acceptance, energy, and optional neutrino selections."""
+    # Object masks filter entries inside each event.
     theta_deg = mcparticles["theta_deg"]
     obj_energy_gev = mcparticles["energy_gev"]
         
@@ -20,13 +23,14 @@ def apply_mcparticle_cuts(
         object_mask = object_mask & (obj_energy_gev > min_obj_energy)
 
     if remove_neutrinos:
+        # Remove all three neutrino flavors and their antiparticles.
         abs_pdg = np.abs(mcparticles["pdg"])
         neutrino_cut = (abs_pdg != 12) & (abs_pdg != 14) & (abs_pdg != 16)
         object_mask = object_mask & neutrino_cut
 
     filtered_mcparticles = {key: value[object_mask] for key, value in mcparticles.items()}
     
-    # event-level cut
+    # Event energy is evaluated only from objects that survived the cuts above.
     if min_event_energy is None:
         return filtered_mcparticles
 

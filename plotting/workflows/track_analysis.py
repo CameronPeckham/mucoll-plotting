@@ -1,3 +1,5 @@
+"""Produce diagnostic distributions for reconstructed-track quality."""
+
 from plotting.histograms.build import HISTOGRAM_SPECS
 from plotting.histograms.build import build_histograms
 from plotting.histograms.update import update_histograms
@@ -21,6 +23,7 @@ TRACK_ANALYSIS_HISTOGRAM_SPECS = {name: HISTOGRAM_SPECS[name] for name in TRACK_
 
 
 def run(config):
+    """Execute the track-quality workflow described by ``config``."""
 
     input_dir = config["input_dir"]
     output_dir = config["output_dir"]

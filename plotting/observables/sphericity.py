@@ -1,3 +1,5 @@
+"""Linearized sphericity-tensor observables for a single event."""
+
 import numpy as np
 
 
@@ -18,6 +20,8 @@ def compute_linearized_sphericity_tensor_xyz(momenta):
     if len(p) == 0:
         return None
 
+    # Linearization weights each outer product by 1/|p|, making the normalized
+    # tensor linear rather than quadratic in particle momentum.
     denominator = np.sum(norms)
     tensor = np.zeros((3, 3), dtype=float)
 
@@ -33,6 +37,7 @@ def compute_sphericity_eigenvalues_xyz(momenta):
     if tensor is None:
         return None
 
+    # The tensor is real and symmetric, so eigvalsh is both stable and real.
     eigvals = np.linalg.eigvalsh(tensor)
     return np.sort(eigvals)[::-1]
 

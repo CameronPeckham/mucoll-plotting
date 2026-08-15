@@ -1,10 +1,9 @@
+"""Matplotlib helpers for rendering histogram grids to PNG files."""
+
 import os
 from math import ceil
-
 import matplotlib
-
 matplotlib.use("Agg")
-
 import matplotlib.pyplot as plt
 
 
@@ -16,6 +15,7 @@ def plot_histogram_grid(
     output_dir,
     filename,
 ):
+    """Render one collection's histograms in a shared grid."""
     n_plots = len(names)
     n_cols = min(4, n_plots)
     n_rows = ceil(n_plots / n_cols)
@@ -58,6 +58,7 @@ def plot_overlay_histogram_grid(
     output_dir,
     filename,
 ):
+    """Overlay several collections on each histogram in a shared grid."""
     n_plots = len(names)
     n_cols = min(4, n_plots)
     n_rows = ceil(n_plots / n_cols)

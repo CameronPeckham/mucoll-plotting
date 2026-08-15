@@ -1,8 +1,11 @@
+"""Convert raw MC particle fields into analysis-ready kinematics."""
+
 import awkward as ak
 import numpy as np
 
 
 def interpret_mcparticles(raw_mcparticles):
+    """Select stable generator particles and derive energy and angles."""
     pdg = raw_mcparticles["pdg"]
     generator_status = raw_mcparticles["generator_status"]
     mass_gev = raw_mcparticles["mass"]
@@ -10,6 +13,7 @@ def interpret_mcparticles(raw_mcparticles):
     py_gev = raw_mcparticles["py"]
     pz_gev = raw_mcparticles["pz"]
     
+    # Generator status 1 denotes stable final-state particles.
     mask = generator_status == 1
 
     pdg = pdg[mask]
