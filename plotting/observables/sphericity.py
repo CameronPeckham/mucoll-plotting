@@ -1,4 +1,8 @@
-"""Linearized sphericity-tensor observables for a single event."""
+"""Linearized 3D sphericity adapted from ``ATLAS_2020_I1808726``.
+
+Source: https://heprivet.org/analyses/ATLAS_2020_I1808726/
+Rivet analysis authors: Javier Llorente and Deepak Kar.
+"""
 
 import numpy as np
 
@@ -20,8 +24,7 @@ def compute_linearized_sphericity_tensor_xyz(momenta):
     if len(p) == 0:
         return None
 
-    # Linearization weights each outer product by 1/|p|, making the normalized
-    # tensor linear rather than quadratic in particle momentum.
+    # Linearized sphericity calculation (3D), following the cited ATLAS analysis.
     denominator = np.sum(norms)
     tensor = np.zeros((3, 3), dtype=float)
 
@@ -37,7 +40,6 @@ def compute_sphericity_eigenvalues_xyz(momenta):
     if tensor is None:
         return None
 
-    # The tensor is real and symmetric, so eigvalsh is both stable and real.
     eigvals = np.linalg.eigvalsh(tensor)
     return np.sort(eigvals)[::-1]
 

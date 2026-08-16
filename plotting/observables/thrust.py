@@ -1,4 +1,9 @@
-"""Exact and iterative thrust calculations for a single event."""
+"""Thrust calculation adapted from Rivet 1.1.3.
+
+Source: https://rivet.hepforge.org/code/1.1.3/a00120.html
+Rivet ``Thrust`` author: Andy Buckley. The source also credits Stefan Gieseke's
+Herwig++ recoding of the HERWIG ``tasso`` code as the basis of its implementation.
+"""
 
 import numpy as np
 
@@ -21,8 +26,6 @@ def _iterative_thrust_fallback(momenta, max_iterations=100, tolerance=1e-12):
     magnitudes = np.linalg.norm(p, axis=1)
     order = np.argsort(magnitudes)[::-1]
 
-    # Several high-momentum directions reduce the chance of settling on a poor
-    # local maximum without making high-multiplicity events prohibitively slow.
     seeds = [_unit_vector(p[i]) for i in order[: min(len(p), 25)] if magnitudes[i] > 0.0]
 
     total_p = np.sum(p, axis=0)
@@ -34,8 +37,6 @@ def _iterative_thrust_fallback(momenta, max_iterations=100, tolerance=1e-12):
 
     for axis in seeds:
         for _ in range(max_iterations):
-            # For a fixed hemisphere assignment, the signed momentum sum gives
-            # the next candidate axis.
             signs = np.sign(p @ axis)
             signs[signs == 0.0] = 1.0
 
@@ -82,15 +83,12 @@ def compute_thrust_and_axis(momenta, exact_particle_limit=30):
     if momentum_sum == 0.0:
         return np.nan, None
 
-    # Exact candidate enumeration scales cubically with multiplicity.
     if n_particles > exact_particle_limit:
         return _iterative_thrust_fallback(p)
 
     best_val = 0.0
     best_axis = None
 
-    # For each plane boundary defined by a particle pair, test the four sign
-    # assignments of that pair against the remaining hemisphere assignment.
     for k in range(1, n_particles):
         for j in range(k):
             tv = np.cross(p[j], p[k])

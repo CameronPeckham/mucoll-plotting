@@ -20,6 +20,19 @@ The `overlay` workflow treats stable MC particles as generator status 1, can
 remove all neutrino flavors, treats clusters as massless objects pointing from
 the origin, and uses a massless approximation for track four-momenta.
 
+### Event-shape code attribution
+
+The thrust implementation is adapted from the
+[Rivet 1.1.3 `Thrust` implementation](https://rivet.hepforge.org/code/1.1.3/a00120.html),
+authored by **Andy Buckley**. That source also credits **Stefan Gieseke's**
+Herwig++ recoding of the HERWIG `tasso` code as the basis of the Rivet
+implementation.
+
+The linearized 3D sphericity tensor and the aplanarity, C-parameter, and
+D-parameter calculations are adapted from the Rivet analysis
+[`ATLAS_2020_I1808726`](https://heprivet.org/analyses/ATLAS_2020_I1808726/),
+authored by **Javier Llorente** and **Deepak Kar**.
+
 ## Setup
 
 From this directory, create a virtual environment and install the pinned
@@ -31,61 +44,75 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-The input directory must contain one or more `.root` files with an `events` tree
-and the EDM4hep collection/branch names used by the readers in
-`plotting/readers/`.
+The input directory must contain one or more reconstruction `.root` files with
+an `events` tree and the EDM4hep collections used by the readers under
+`plotting/readers/`. These files can be produced with the MuonColliderSoft
+`mucoll-benchmarks` chain driven by
+[`mucoll-slurm`](https://github.com/leblanc-lab/mucoll-slurm).
 
-## Run locally
+The readers search the configured directory as `*.root`; they do not search
+subdirectories recursively. If reconstruction files remain in separate
+`job_N/` directories after production, collect or link them into one input
+directory before plotting.
 
-Run every workflow listed in a configuration:
+Edit the Oscar and laptop path blocks near the top of `run_plots.py`. The script
+uses the Oscar paths when `OSCAR_DATA_DIR` exists and otherwise uses the laptop
+paths.
+
+## Run interactively
+
+Run all configurations in `CONFIGS`:
 
 ```bash
-python run_plots.py --config configs/barrel.yaml
+python run_plots.py
 ```
 
-Override that list with one or more `--workflow` options:
+On Oscar, first request an interactive worker node; do not run a full plotting
+job on a login node. If `mucoll-slurm` is checked out beside this repository,
+its interactive helper can be used:
 
 ```bash
-python run_plots.py \
-  --config configs/barrel.yaml \
-  --workflow overlay \
-  --workflow track_analysis
+source ../mucoll-slurm/scripts/interact.sh
+python run_plots.py
 ```
 
-Workflow names are executed in the order supplied. An unknown name causes the
-program to stop with an error.
+The current script runs the barrel configuration followed by the
+barrel-plus-endcap configuration. Each configuration runs its workflows in the
+listed order. Interactive output is written to the terminal; log files are
+created only for Slurm batch jobs.
 
 ## Configuration
 
-Configuration files are YAML. The checked-in files under `configs/` are concrete
-examples for barrel and barrel-plus-endcap acceptance. A minimal complete
-configuration looks like this:
+Configuration lives directly in `run_plots.py`, following the same basic pattern
+as the `mucoll-slurm` submitters: edit a small settings section, then run the
+script without command-line configuration arguments.
 
-```yaml
-input_dir: /path/to/reconstructed/root/files
-output_dir: /path/to/plots
+`COMMON_CONFIG` contains settings shared by every angular acceptance.
+`BARREL_CONFIG` and `BARREL_ENDCAP_CONFIG` add only their output directory, job
+identifier, and polar-angle bounds:
 
-job_id: sample_name
-step_size: 10 MB
+```python
+BARREL_CONFIG = {
+    **COMMON_CONFIG,
+    "output_dir": str(OUTPUT_ROOT / "barrel"),
+    "job_id": "bib_full_B",
+    "min_theta": 40,
+    "max_theta": 140,
+}
 
-min_theta: 10
-max_theta: 170
-min_obj_energy: null
-min_event_energy: null
-
-neutrino_cut: true
-
-track_state_location: interaction_point
-track_max_holes: null
-track_max_reduced_chi2: null
-track_min_hits: null
-
-workflows:
-  - overlay
-  - track_analysis
+BARREL_ENDCAP_CONFIG = {
+    **COMMON_CONFIG,
+    "output_dir": str(OUTPUT_ROOT / "barrel-endcap"),
+    "job_id": "bib_full_BE",
+    "min_theta": 10,
+    "max_theta": 170,
+}
 ```
 
-The fields have the following meanings:
+`CONFIGS` determines which configurations run and their order. Remove an entry
+to disable it or append another configuration to add a new acceptance.
+
+The configuration fields have the following meanings:
 
 | Field | Meaning |
 | --- | --- |
@@ -93,14 +120,14 @@ The fields have the following meanings:
 | `output_dir` | Directory where PNG plots are written; it is created if needed. |
 | `job_id` | Suffix added to every output filename. |
 | `step_size` | Uproot batch size, such as `10 MB`. This bounds memory per reader batch. |
-| `min_theta`, `max_theta` | Strict polar-angle acceptance bounds in degrees. |
-| `min_obj_energy` | Strict per-object energy threshold in GeV, or `null` to disable it. |
-| `min_event_energy` | Strict total selected-object energy threshold in GeV, or `null` to disable it. |
-| `neutrino_cut` | If true, remove MC particles with absolute PDG ID 12, 14, or 16. |
+| `min_theta`, `max_theta` | Inclusive polar-angle acceptance bounds in degrees. |
+| `min_obj_energy` | Inclusive minimum per-object energy in GeV, or `None` to disable it. |
+| `min_event_energy` | Inclusive minimum total selected-object energy in GeV, or `None` to disable it. |
+| `neutrino_cut` | If `True`, remove MC particles with absolute PDG ID 12, 14, or 16. |
 | `track_state_location` | Track state used for kinematics: `interaction_point` or `first_hit`. |
-| `track_max_holes` | Strict upper bound on track holes, or `null`. |
-| `track_max_reduced_chi2` | Strict upper bound on track chi-squared/NDF, or `null`. |
-| `track_min_hits` | Strict lower bound on tracker hits, or `null`. |
+| `track_max_holes` | Inclusive maximum number of track holes, or `None`. |
+| `track_max_reduced_chi2` | Inclusive maximum track chi-squared/NDF, or `None`. |
+| `track_min_hits` | Inclusive minimum number of tracker hits, or `None`. |
 | `workflows` | Ordered list containing `overlay`, `track_analysis`, or both. |
 
 Object cuts are applied first. If `min_event_energy` is enabled, event energy is
@@ -108,7 +135,16 @@ then computed from only the objects that survived those cuts.
 
 ## Outputs
 
-Depending on the selected workflows, the output directory receives:
+The default two-acceptance run produces this layout:
+
+```text
+OUTPUT_ROOT/
+├── barrel/
+├── barrel-endcap/
+└── logs/                 # Slurm batch logs only
+```
+
+Depending on the selected workflows, each acceptance directory receives:
 
 - `event_shape_distributions_<job_id>.png`
 - `energy_distributions_<job_id>.png`
@@ -121,21 +157,31 @@ headless environments.
 
 ## Submit with Slurm
 
-`run_plots.sh` submits one Slurm job for each `configs/*.yaml` file:
+`run_plots.sh` submits one Slurm job that runs every configuration in `CONFIGS`
+sequentially:
 
 ```bash
 ./run_plots.sh
 ```
 
-Before using it on another system, update the hard-coded `REPO_DIR` and `LOG_DIR`
-paths and review the requested time, CPU, and memory resources. Standard output
-and error are written to the log directory with the Slurm job name and ID.
+The launcher locates the repository automatically, reads `OUTPUT_ROOT` from
+`run_plots.py`, creates `OUTPUT_ROOT/logs`, and uses the basename of
+`OUTPUT_ROOT` in the Slurm job name. Standard output and error are written as:
+
+```text
+OUTPUT_ROOT/logs/plots_<study>_<slurm-job-id>.out
+OUTPUT_ROOT/logs/plots_<study>_<slurm-job-id>.err
+```
+
+Review `WALLTIME`, `MEMORY`, and `CPUS` near the top of `run_plots.sh` before
+submitting. The Slurm memory value must include its unit; for example, request
+80 GiB with `MEMORY="80G"`.
 
 ## Code organization
 
 ```text
-run_plots.py                 CLI and workflow dispatch
-configs/                     YAML run configurations
+run_plots.py                 paths, run configurations, and workflow dispatch
+run_plots.sh                 Oscar Slurm submission and batch-log locations
 plotting/readers/            batched ROOT branch readers
 plotting/interpreters/       common kinematics and units
 plotting/cuts/               object- and event-level selections

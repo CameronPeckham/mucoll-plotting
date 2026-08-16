@@ -64,7 +64,7 @@ def run(config):
     track_min_hits = config["track_min_hits"]
 
     # Collections are accumulated independently because readers have
-    # different available branches
+    # different available branches.
     histograms = {
         "MC particle": build_histograms(OVERLAY_HISTOGRAM_SPECS),
         "Track": build_histograms(OVERLAY_HISTOGRAM_SPECS),
