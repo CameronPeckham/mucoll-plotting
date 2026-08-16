@@ -3,8 +3,7 @@
 `mucoll-plotting` streams reconstructed muon-collider events from EDM4hep ROOT
 files and produces comparison plots for Monte Carlo particles, tracks, calorimeter
 clusters, and particle-flow objects (PFOs). It uses Uproot and Awkward Array so
-large samples can be processed in bounded-size batches instead of loaded entirely
-into memory.
+large samples can be processed in batches instead of loaded entirely into memory.
 
 ## Workflows
 
@@ -17,7 +16,7 @@ Two workflows are available:
   reduced chi-squared.
 
 The `overlay` workflow treats stable MC particles as generator status 1, can
-remove all neutrino flavors, treats clusters as massless objects pointing from
+remove all neutrinos, treats clusters as massless objects pointing from
 the origin, and uses a massless approximation for track four-momenta.
 
 ### Event-shape code attribution
@@ -50,11 +49,6 @@ an `events` tree and the EDM4hep collections used by the readers under
 `mucoll-benchmarks` chain driven by
 [`mucoll-slurm`](https://github.com/leblanc-lab/mucoll-slurm).
 
-The readers search the configured directory as `*.root`; they do not search
-subdirectories recursively. If reconstruction files remain in separate
-`job_N/` directories after production, collect or link them into one input
-directory before plotting.
-
 Edit the Oscar and laptop path blocks near the top of `run_plots.py`. The script
 uses the Oscar paths when `OSCAR_DATA_DIR` exists and otherwise uses the laptop
 paths.
@@ -83,9 +77,7 @@ created only for Slurm batch jobs.
 
 ## Configuration
 
-Configuration lives directly in `run_plots.py`, following the same basic pattern
-as the `mucoll-slurm` submitters: edit a small settings section, then run the
-script without command-line configuration arguments.
+Configuration lives directly in `run_plots.py`.
 
 `COMMON_CONFIG` contains settings shared by every angular acceptance.
 `BARREL_CONFIG` and `BARREL_ENDCAP_CONFIG` add only their output directory, job
@@ -152,9 +144,6 @@ Depending on the selected workflows, each acceptance directory receives:
 - `multiplicity_<job_id>.png`
 - `track_quality_distributions_<job_id>.png`
 
-Matplotlib uses its non-interactive `Agg` backend, so plotting works in batch and
-headless environments.
-
 ## Submit with Slurm
 
 `run_plots.sh` submits one Slurm job that runs every configuration in `CONFIGS`
@@ -174,8 +163,7 @@ OUTPUT_ROOT/logs/plots_<study>_<slurm-job-id>.err
 ```
 
 Review `WALLTIME`, `MEMORY`, and `CPUS` near the top of `run_plots.sh` before
-submitting. The Slurm memory value must include its unit; for example, request
-80 GiB with `MEMORY="80G"`.
+submitting.
 
 ## Code organization
 
