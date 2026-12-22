@@ -3,8 +3,8 @@
 import awkward as ak
 import numpy as np
 
-from plotting.observables.sphericity import compute_tensor_event_shapes
-from plotting.observables.thrust import compute_thrust_and_axis
+from uproot_plots.observables.sphericity import compute_tensor_event_shapes
+from uproot_plots.observables.thrust import compute_thrust_and_axis
 
 
 EVENT_SHAPE_FIELDS = [

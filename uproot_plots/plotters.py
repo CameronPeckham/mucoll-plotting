@@ -84,6 +84,8 @@ def plot_overlay_histogram_grid(
         ax.set_ylabel(spec["ylabel"])
         ax.set_xscale(spec.get("xscale", "linear"))
         ax.set_yscale(spec.get("yscale", "linear"))
+        if "xlim" in spec:
+            ax.set_xlim(*spec["xlim"])
         ax.legend(frameon=False)
 
     for ax in axes[n_plots:]:

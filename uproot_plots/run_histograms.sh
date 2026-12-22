@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Submit the current run_plots.py configuration to Slurm.
+# Submit the current run_histograms.py configuration to Slurm.
 set -euo pipefail
 
 # --- Configuration ----------------------------------------------------------
@@ -10,11 +10,12 @@ CPUS="4"
 
 # ----------------------------------------------------------------------------
 
-REPO_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+REPO_DIR=$(cd "$SCRIPT_DIR/.." && pwd)
 PYTHON="$REPO_DIR/.venv/bin/python"
 
 OUTPUT_ROOT="$(cd "$REPO_DIR" && "$PYTHON" -c \
-'from run_plots import OUTPUT_ROOT; print(OUTPUT_ROOT)')"
+'from uproot_plots.run_histograms import OUTPUT_ROOT; print(OUTPUT_ROOT)')"
 
 JOB_ID=$(basename "$OUTPUT_ROOT")
 LOG_DIR="$OUTPUT_ROOT/logs"
@@ -23,11 +24,11 @@ mkdir -p "$LOG_DIR"
 
 # Slurm expands %x and %j to the job name and job ID, respectively.
 sbatch \
-    --job-name="plots_$JOB_ID" \
+    --job-name="histograms_$JOB_ID" \
     --output="$LOG_DIR/%x_%j.out" \
     --error="$LOG_DIR/%x_%j.err" \
     --time="$WALLTIME" \
     --cpus-per-task="$CPUS" \
     --mem="$MEMORY" \
     --chdir="$REPO_DIR" \
-    --wrap="\"$PYTHON\" \"$REPO_DIR/run_plots.py\""
+    --wrap="\"$PYTHON\" \"$SCRIPT_DIR/run_histograms.py\""

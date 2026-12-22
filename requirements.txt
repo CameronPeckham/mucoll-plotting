@@ -9,9 +9,11 @@ importlib_metadata==8.7.1
 importlib_resources==6.5.2
 kiwisolver==1.4.7
 matplotlib==3.9.4
+-e ../mucoll-event-shapes[isotropy]
 numpy==2.0.2
 packaging==26.0
 pillow==11.3.0
+pyhepmc==2.15.1
 pyparsing==3.3.2
 python-dateutil==2.9.0.post0
 PyYAML==6.0.3

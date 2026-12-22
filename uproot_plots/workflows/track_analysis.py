@@ -1,14 +1,14 @@
 """Produce diagnostic distributions for reconstructed-track quality."""
 
-from plotting.histograms.build import HISTOGRAM_SPECS
-from plotting.histograms.build import build_histograms
-from plotting.histograms.update import update_histograms
+from uproot_plots.build import HISTOGRAM_SPECS
+from uproot_plots.build import build_histograms
+from uproot_plots.update import update_histograms
 
-from plotting.readers.track import track_reader
-from plotting.interpreters.track import interpret_tracks
-from plotting.cuts.track import apply_track_cuts
+from uproot_plots.readers.track import track_reader
+from uproot_plots.interpreters.track import interpret_tracks
+from uproot_plots.cuts.track import apply_track_cuts
 
-from plotting.plotters import plot_histogram_grid
+from uproot_plots.plotters import plot_histogram_grid
 
 
 TRACK_ANALYSIS_HISTOGRAM_NAMES = [

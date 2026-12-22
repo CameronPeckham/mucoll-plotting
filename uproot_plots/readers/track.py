@@ -7,6 +7,7 @@ def track_reader(reco_dir, step_size):
     """Yield the track fields needed for kinematics and quality selections."""
     expressions = [
         "AllTracks.trackStates_begin",
+        "AllTracks.trackStates_end",
         "AllTracks.chi2",
         "AllTracks.ndf",
         "AllTracks.Nholes",
@@ -17,6 +18,7 @@ def track_reader(reco_dir, step_size):
         "_AllTracks_trackStates.omega",
         "_AllTracks_trackStates.D0",
         "_AllTracks_trackStates.Z0",
+        "_AllTracks_trackStates.location",
         "SiTracks_objIdx.index"
     ]
 
@@ -25,6 +27,7 @@ def track_reader(reco_dir, step_size):
     for batch in uproot.iterate(f"{reco_dir}/*.root:events", expressions, step_size=step_size, library="ak"):
         yield {
             "track_states_begin": batch["AllTracks.trackStates_begin"],
+            "track_states_end": batch["AllTracks.trackStates_end"],
             "chi2": batch["AllTracks.chi2"],
             "ndf": batch["AllTracks.ndf"],
             "nholes": batch["AllTracks.Nholes"],
@@ -35,5 +38,6 @@ def track_reader(reco_dir, step_size):
             "omega": batch["_AllTracks_trackStates.omega"],
             "d0": batch["_AllTracks_trackStates.D0"],
             "z0": batch["_AllTracks_trackStates.Z0"],
+            "locations": batch["_AllTracks_trackStates.location"],
             "si_tracks_index": batch["SiTracks_objIdx.index"]
         }

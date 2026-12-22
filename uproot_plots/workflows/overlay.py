@@ -1,27 +1,27 @@
 """Overlay common distributions for MC particles, tracks, clusters, and PFOs."""
 
-from plotting.histograms.build import HISTOGRAM_SPECS
-from plotting.histograms.build import build_histograms
-from plotting.histograms.update import update_histograms
+from uproot_plots.build import HISTOGRAM_SPECS
+from uproot_plots.build import build_histograms
+from uproot_plots.update import update_histograms
 
-from plotting.readers.cluster import cluster_reader
-from plotting.readers.mcparticle import mcparticle_reader
-from plotting.readers.pfo import pfo_reader
-from plotting.readers.track import track_reader
+from uproot_plots.readers.cluster import cluster_reader
+from uproot_plots.readers.mcparticle import mcparticle_reader
+from uproot_plots.readers.pfo import pfo_reader
+from uproot_plots.readers.track import track_reader
 
-from plotting.interpreters.cluster import interpret_clusters
-from plotting.interpreters.mcparticle import interpret_mcparticles
-from plotting.interpreters.pfo import interpret_pfos
-from plotting.interpreters.track import interpret_tracks
+from uproot_plots.interpreters.cluster import interpret_clusters
+from uproot_plots.interpreters.mcparticle import interpret_mcparticles
+from uproot_plots.interpreters.pfo import interpret_pfos
+from uproot_plots.interpreters.track import interpret_tracks
 
-from plotting.cuts.cluster import apply_cluster_cuts
-from plotting.cuts.mcparticle import apply_mcparticle_cuts
-from plotting.cuts.pfo import apply_pfo_cuts
-from plotting.cuts.track import apply_track_cuts
+from uproot_plots.cuts.cluster import apply_cluster_cuts
+from uproot_plots.cuts.mcparticle import apply_mcparticle_cuts
+from uproot_plots.cuts.pfo import apply_pfo_cuts
+from uproot_plots.cuts.track import apply_track_cuts
 
-from plotting.observables.event_shapes import add_event_shapes
+from uproot_plots.observables.event_shapes import add_event_shapes
 
-from plotting.plotters import plot_overlay_histogram_grid
+from uproot_plots.plotters import plot_overlay_histogram_grid
 
 
 OVERLAY_HISTOGRAM_NAMES = [
